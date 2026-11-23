@@ -132,7 +132,7 @@ export default function ContactPage() {
 
                                 {/* DEP-34 - enquiry form. Posts to the CRM from the server. The form is its
                                     own white card now (mockup #7, 2026-10-22); the green box stays as the frame. */}
-                                <div className="bg-gradient-to-br from-[#0b6d41] to-[#12a15f] rounded-xl p-3 sm:p-6 mb-6 text-left">
+                                <div className="[&_form_div.grid.gap-4]:grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] [&_form_div.grid.gap-4]:items-end bg-gradient-to-br from-[#0b6d41] to-[#12a15f] rounded-xl p-3 sm:p-6 mb-6 text-left">
                                     <AhsEnquiryForm sourcePage="contact" />
                                 </div>
 
