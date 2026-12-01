@@ -36,6 +36,8 @@ export interface AdmissionCourse {
     longDescription: string;
     careerScope: string;
     eligibility: string[];
+    /** Optional link under "Eligibility & Cutoff" to the course page's government-college list (GL6-398). */
+    govtCollegesList?: { href: string; label: string };
     feeBreakdown: { label: string; value: string }[];
     roles: string[];
     bestFor: string;
@@ -73,8 +75,14 @@ export const admissionCourses: AdmissionCourse[] = [
             "No minimum percentage (TN allied prospectus 2026-27)",
             "Age 17+ as on 31 Dec 2026",
             "English as compulsory subject in +2",
-            "Medical fitness certificate from registered practitioner"
+            "Medical fitness certificate from registered practitioner",
+            // 2026-12-01 (GL6-398): merit rule from the TN allied prospectus 2026-27 (G.O. (D) No.710).
+            "Government seats: rank on Biology % + Physics & Chemistry % (total out of 200); no fixed cut-off (TN allied prospectus 2026-27)"
         ],
+        govtCollegesList: {
+            href: "/cardiac-technology#cardiac-technology-colleges-tamil-nadu",
+            label: "B.Sc Cardiac Technology government colleges in Tamil Nadu, 2026-27 (13 colleges, 182 seats)",
+        },
         feeBreakdown: [
             { label: "Govt. Quota (GQ)", value: "As Per Government Norm" },
             { label: "Management Quota (MQ)", value: "₹1,70,000 / year" },
@@ -149,7 +157,10 @@ export const admissionCourses: AdmissionCourse[] = [
             { q: "What is the fee for BSc Cardiac Technology at JKKN?", a: "Management Quota (MQ) fee is ₹1,70,000 per year. Total course fee (4 years, MQ) is ₹6,80,000. Government Quota (GQ) fee is As Per Government Norm. Installment payments, education loan assistance, and merit-based scholarships are available." },
             { q: "How many seats are available for BSc Cardiac Technology at JKKN?", a: "JKKN College of Allied Health Sciences offers 7 sanctioned seats for BSc Cardiac Technology. Government Quota candidates are allotted from this same sanctioned intake through Tamil Nadu Government counselling — they are not additional seats." },
             { q: "Do I need to pass NEET for BSc Cardiac Technology admission?", a: "No — NEET is NOT required for BSc Cardiac Technology admission at JKKN College. Admission is purely merit-based using +2 marks. Eligibility: +2 with PCB and English, no minimum percentage under the TN allied prospectus 2026-27, age 17+ as on 31 Dec 2026." },
-            { q: "Can BSc Cardiac Technology graduates work abroad?", a: "Yes — BSc Cardiac Technology has excellent international scope. Cardiac technologists work in the UK (NHS), the UAE, Saudi Arabia and Singapore after meeting each country's registration rules. Licensing (HAAD/DHA/MOH for Gulf, NHS registration for UK) may be required." }
+            { q: "Can BSc Cardiac Technology graduates work abroad?", a: "Yes — BSc Cardiac Technology has excellent international scope. Cardiac technologists work in the UK (NHS), the UAE, Saudi Arabia and Singapore after meeting each country's registration rules. Licensing (HAAD/DHA/MOH for Gulf, NHS registration for UK) may be required." },
+            // 2026-12-01 (GL6-398): Selection Committee 2026-27 seat list (29-08-2026) + prospectus G.O. (D) No.710.
+            { q: "Which government colleges offer B.Sc Cardiac Technology in Tamil Nadu?", a: "13 government medical colleges with 182 seats are on the Selection Committee's 2026-27 seat list: three in Chennai (Madras, Stanley and Kilpauk Medical Colleges) and one each in Chengalpattu, Coimbatore, Thiruvannamalai, Villupuram, Tiruchirappalli, Madurai, Salem, Thanjavur, Thiruvarur and Tirunelveli. Seats are allotted by the Tamil Nadu Selection Committee on Class 12 marks, and the fee is As Per Government Norm. Our B.Sc Cardiac Technology course page has the full table with seats." },
+            { q: "What is the cut-off for B.Sc Cardiac Technology in Tamil Nadu government colleges?", a: "There is no fixed cut-off mark. The Tamil Nadu Selection Committee ranks applicants on Class 12 marks: the Biology percentage (or Botany and Zoology together) plus the Physics and Chemistry percentage taken together, a total out of 200 after normalisation. Seats go in rank order under the reservation rule, so the last mark admitted changes every year and by community. NEET is not used." }
         ]
     },
     {

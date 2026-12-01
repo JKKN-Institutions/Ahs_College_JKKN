@@ -196,6 +196,11 @@ function DetailGrid({ course }: { course: AdmissionCourse }) {
                                 </li>
                             ))}
                         </ul>
+                        {course.govtCollegesList && (
+                            <Link href={course.govtCollegesList.href} className="inline-flex items-center min-h-[44px] mt-3 text-sm font-bold text-[#0b6d41] underline">
+                                {course.govtCollegesList.label} →
+                            </Link>
+                        )}
                     </DetailCard>
 
                     <DetailCard icon={<IndianRupee className="w-5 h-5" />} title="Fee Structure" accent="border-l-[6px] border-[#0b6d41]">
