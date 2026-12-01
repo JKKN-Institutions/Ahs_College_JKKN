@@ -5,10 +5,13 @@ import {
   GOVERNMENT_CARDIAC_COLLEGES,
   GOVERNMENT_CARDIAC_COUNT,
   GOVERNMENT_CARDIAC_SEATS,
+  JKKN_CARDIAC_SEATS,
   districtTotals,
   type CardiacCollege,
   type District,
 } from "@/lib/cardiac-colleges-tn";
+import { TN_ALLIED_SEAT_LIST_2026_27 } from "@/lib/tn-allied-admission-2026-27";
+import { GovtSeatHowTo, OfficialListButtons } from "@/components/TnAlliedOfficialSources";
 
 // Answers "B.Sc cardiac technology colleges in <district / Tamil Nadu>" with the university's own
 // list, so the page says which colleges exist instead of only describing ours. Always rendered as
@@ -49,7 +52,7 @@ function SourceNote() {
   return (
     <p className="text-xs text-gray-500 mt-4">
       Source: {CARDIAC_LIST_SOURCE.title}. Seats are the sanctioned B.Sc Cardiac Technology intake printed
-      on that list. Deemed universities (for example Vinayaka Mission&apos;s in Salem) run the course under
+      on that list. Government college seats match the {TN_ALLIED_SEAT_LIST_2026_27.label}. Deemed universities (for example Vinayaka Mission&apos;s in Salem) run the course under
       their own status and do not appear on it.
     </p>
   );
@@ -65,18 +68,24 @@ export function CardiacCollegesTamilNadu() {
         </h2>
         <p className="snippet-answer text-gray-900 leading-relaxed mb-8">
           {CARDIAC_LIST_SOURCE.totalInstitutions} institutions are affiliated to The Tamil Nadu Dr. M.G.R.
-          Medical University for B.Sc Cardiac Technology in {CARDIAC_LIST_SOURCE.year}.{" "}
-          {GOVERNMENT_CARDIAC_COUNT} of them are government medical colleges with {GOVERNMENT_CARDIAC_SEATS} seats
-          between them; the rest are self-financing. JKKN College of Allied Health Sciences in Komarapalayam,
-          Namakkal district, is one of them, with 7 seats.
+          Medical University for B.Sc Cardiac Technology (university list {CARDIAC_LIST_SOURCE.year}).{" "}
+          {GOVERNMENT_CARDIAC_COUNT} of them are government medical colleges with {GOVERNMENT_CARDIAC_SEATS} seats,
+          and the Selection Committee&apos;s 2026-27 seat list shows the same {GOVERNMENT_CARDIAC_COUNT} colleges and{" "}
+          {GOVERNMENT_CARDIAC_SEATS} seats; the rest are self-financing. JKKN College of Allied Health Sciences in
+          Komarapalayam, Namakkal district, is one of them, with {JKKN_CARDIAC_SEATS} seats.
         </p>
         <p className="text-gray-700 text-sm mb-8">
           Many students search for this course as &quot;B.Sc Cardiology&quot;. The university&apos;s course
           name is B.Sc Cardiac Technology, and that is the name the colleges below are listed under.
         </p>
 
-        <h3 className="text-xl font-bold text-[#0b6d41] mb-3">Government colleges offering B.Sc Cardiac Technology</h3>
+        <h3 className="text-xl font-bold text-[#0b6d41] mb-3">
+          Government colleges offering B.Sc Cardiac Technology in 2026-27 ({GOVERNMENT_CARDIAC_COUNT} colleges,{" "}
+          {GOVERNMENT_CARDIAC_SEATS} seats)
+        </h3>
         <CollegeTable rows={GOVERNMENT_CARDIAC_COLLEGES} caption="Government colleges offering B.Sc Cardiac Technology in Tamil Nadu" />
+        <GovtSeatHowTo course="B.Sc Cardiac Technology" />
+        <OfficialListButtons />
 
         {DISTRICTS.map((d) => {
           const t = districtTotals(d);
