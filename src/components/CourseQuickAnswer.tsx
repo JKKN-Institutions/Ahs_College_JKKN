@@ -8,6 +8,10 @@ import type { CourseQuickFacts } from "@/lib/course-quick-facts";
  */
 export function CourseQuickAnswer({ facts }: { facts: CourseQuickFacts }) {
   const govtText = facts.govt > 0 ? `, ${facts.govt} government` : ", all self-financing";
+  // The section this jumps to names the government colleges and counts the rest (user decision
+  // 2026-09-24), so the button must not promise "all N colleges" (GL6-398, 2026-12-01).
+  const listText =
+    facts.govt > 0 ? `See the ${facts.govt} government colleges and seats` : "See the Tamil Nadu college count";
   return (
     <section id="course-details" aria-labelledby="course-details-heading" className="px-4 pb-8 scroll-mt-24">
       <div className="max-w-7xl mx-auto bg-white rounded-2xl border border-[#0b6d41]/15 shadow-sm p-5 md:p-7">
@@ -27,7 +31,7 @@ export function CourseQuickAnswer({ facts }: { facts: CourseQuickFacts }) {
           href={`#${facts.listAnchor}`}
           className="inline-block mt-4 px-5 py-2.5 rounded-full bg-[#0b6d41] text-white text-sm font-bold hover:bg-[#095c37] transition-colors"
         >
-          See all {facts.total} Tamil Nadu colleges
+          {listText}
         </a>
       </div>
     </section>
