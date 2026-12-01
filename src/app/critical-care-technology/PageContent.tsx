@@ -360,7 +360,7 @@ function EligibilitySection() {
                         <ul className="space-y-4">
                             {[
                                 "Age: Candidates must have completed 17 years of age on or before 31st December 2026.",
-                                "Valid entrance exam score (if applicable)",
+                                "No NEET or entrance exam: government seats are ranked on Class 12 marks (TN allied prospectus 2026-27)",
                                 "Medical fitness certificate from registered practitioner",
                                 "Conduct certificate from last attended institution"
                             ].map((item, i) => (
