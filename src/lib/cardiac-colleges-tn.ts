@@ -16,6 +16,8 @@
 // Mission's in Salem, SRM or Sri Ramachandra in Chennai) run the course under their own deemed
 // status and are not on it — absence from this list is not absence of the course.
 
+import { assertSameAsSeatList2026 } from "./tn-allied-admission-2026-27";
+
 export const CARDIAC_LIST_SOURCE = {
   title: "The Tamil Nadu Dr. M.G.R. Medical University — AHS Courses, Affiliated Colleges / Institutions 2025-26",
   year: "2025-26",
@@ -92,6 +94,32 @@ export function districtTotals(district: District) {
 export const GOVERNMENT_CARDIAC_SEATS = GOVERNMENT_CARDIAC_COLLEGES.reduce((sum, r) => sum + r.intake, 0);
 
 export const GOVERNMENT_CARDIAC_COUNT = GOVERNMENT_CARDIAC_COLLEGES.length;
+
+/**
+ * B.Sc Cardiac Technology government seats on the Selection Committee's 2026-27 seat list
+ * (29-08-2026, page 8), college code -> seats. Read 2026-12-01: the same 13 colleges and seats as the
+ * university list above. The check below stops the build if the two ever differ.
+ */
+export const CARDIAC_GOVT_SEATS_2026_27: Record<string, number> = {
+  "581": 20, // Chengalpattu Medical College
+  "767": 10, // Coimbatore Medical College
+  "1036": 10, // Government Thiruvannamalai Medical College
+  "771": 4, // Government Villupuram Medical College
+  "765": 20, // K A P Viswanathan Government Medical College, Trichy
+  "820": 6, // Kilpauk Medical College, Chennai
+  "395": 7, // Madras Medical College, Chennai
+  "766": 20, // Madurai Medical College
+  "761": 5, // Mohan Kumaramangalam Medical College, Salem
+  "465": 20, // Stanley Medical College, Chennai
+  "764": 20, // Thanjavur Medical College
+  "762": 20, // Thiruvarur Govt. Medical College
+  "763": 20, // Tirunelveli Medical College
+};
+assertSameAsSeatList2026(
+  "cardiac",
+  GOVERNMENT_CARDIAC_COLLEGES.map((c) => ({ code: c.code, seats: c.intake })),
+  CARDIAC_GOVT_SEATS_2026_27,
+);
 
 /** JKKN's own B.Sc Cardiac Technology intake on the same list (code 825), read off its row. */
 const jkknCardiacRow = CARDIAC_COLLEGES_BY_DISTRICT.Namakkal.find((r) => r.isJkkn);
