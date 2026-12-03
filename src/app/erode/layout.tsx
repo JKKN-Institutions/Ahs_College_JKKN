@@ -61,7 +61,7 @@ const faqSchema = {
       name: "What is the best allied health sciences college near Erode?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "JKKN College of Allied Health Sciences is ~18 km from Erode on NH-544, in Komarapalayam, Namakkal district - it is not in Erode district. Its 9 UG programmes are affiliated to The Tamil Nadu Dr. M.G.R. Medical University, Chennai. Compare it with the colleges inside Erode district too: for B.Sc Cardiac Technology alone, the university's 2025-26 list has 4 there.",
+        text: "JKKN College of Allied Health Sciences is ~18 km from Erode on NH-544, in Komarapalayam, Namakkal district - it is not in Erode district. Its 9 UG courses are affiliated to The Tamil Nadu Dr. M.G.R. Medical University; on the university's 2025-26 list, only two institutions run all nine, and JKKN is one. Compare it with the colleges inside Erode district too: for B.Sc Cardiac Technology alone, that list has 4 there.",
       },
     },
     {

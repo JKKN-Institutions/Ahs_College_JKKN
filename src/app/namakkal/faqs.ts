@@ -9,7 +9,7 @@
 export const NAMAKKAL_FAQS = [
   {
     q: "What is the best allied health sciences college in Namakkal?",
-    a: "JKKN College of Allied Health Sciences is in Komarapalayam, Namakkal district, on NH-544. Its 9 UG programmes are affiliated to The Tamil Nadu Dr. M.G.R. Medical University, Chennai. For B.Sc Cardiac Technology, the university's 2025-26 list has 8 colleges in Namakkal district, and JKKN is one of them.",
+    a: "JKKN College of Allied Health Sciences is in Komarapalayam, Namakkal district, on NH-544. Its 9 UG courses are affiliated to The Tamil Nadu Dr. M.G.R. Medical University; on the university's 2025-26 list, only two institutions run all nine, and JKKN is one. For B.Sc Cardiac Technology, that list has 8 colleges in Namakkal district, JKKN included.",
   },
   {
     q: "How far is JKKN AHS from Namakkal?",

@@ -10,7 +10,7 @@
 export const SALEM_FAQS = [
   {
     q: "What is the best allied health sciences college near Salem?",
-    a: "JKKN College of Allied Health Sciences is ~57 km from Salem on NH-544, in Komarapalayam, Namakkal district. Its 9 UG programmes are affiliated to The Tamil Nadu Dr. M.G.R. Medical University, Chennai. Salem district has its own colleges too: for B.Sc Cardiac Technology, the university's 2025-26 list has 5 there, including Government Mohan Kumaramangalam Medical College.",
+    a: "JKKN College of Allied Health Sciences is ~57 km from Salem on NH-544, in Komarapalayam, Namakkal district. Its 9 UG courses are affiliated to The Tamil Nadu Dr. M.G.R. Medical University; on the university's 2025-26 list, only two institutions run all nine, and JKKN is one. Salem district has its own colleges too: for B.Sc Cardiac Technology, that list has 5 there, including Government Mohan Kumaramangalam Medical College.",
   },
   {
     q: "How far is JKKN AHS from Salem?",
