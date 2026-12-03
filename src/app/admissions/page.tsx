@@ -95,7 +95,11 @@ const ADMISSION_FAQS: { q: string; a: React.ReactNode }[] = [
         },
         {
             q: "Is NEET required for Allied Health Sciences admission?",
-            a: "No, NEET is not mandatory for BSc Allied Health Sciences admission at JKKN College. Admission is purely merit-based through +2 marks and counseling. This is an excellent pathway for learners interested in healthcare without NEET."
+            a: "No. NEET is not needed for allied health (paramedical) degree courses in Tamil Nadu: the state's 2026-27 prospectus asks for Plus Two marks, not a NEET score. JKKN College of Allied Health Sciences admits on the same rule, through counselling for government quota seats and directly for management quota seats."
+        },
+        {
+            q: "How do I get an allied health seat through counselling in Tamil Nadu?",
+            a: "Government quota seats are filled by the state Selection Committee's allied health counselling, on Plus Two marks. Apply on the Selection Committee's website when its notification opens. Management quota seats are filled by the college: apply online or call the JKKN admission office."
         },
         {
             q: "What is the fee range for BSc AHS programs?",
@@ -386,7 +390,7 @@ function EligibilitySection() {
                         <ul className="space-y-4">
                             {[
                                 "Passed +2 or equivalent from a recognized board",
-                                "Physics, Chemistry and Biology (or Botany and Zoology) as core subjects",
+                                "Physics, Chemistry and Biology (or Botany and Zoology) as core subjects. Anaesthesia and Operation Theatre also accepts Mathematics; Health Information Management also accepts Commerce or Arts",
                                 "English as a compulsory subject in +2",
                                 "Minimum marks as per the TN allied prospectus 2026-27 (see below)"
                             ].map((item, i) => (

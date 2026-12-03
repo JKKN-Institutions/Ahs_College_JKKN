@@ -31,7 +31,11 @@ export const HOME_FAQS: { question: string; answer: ReactNode }[] = [
     },
     {
         question: "Does JKKN provide hospital training and internship?",
-        answer: "Yes, every Allied Health Sciences programme includes the internship year that the university counts towards the four-year award. Clinical training runs at the college's partner hospitals, where Learners work with real patients under supervision. The number of partner hospitals is not published here because no verified count exists."
+        answer: "Yes, every Allied Health Sciences programme includes the internship year that the university counts towards the four-year award. Clinical training runs at the college's partner hospitals, including Senthil Multispeciality, Lotus, Erode Medical Center and Olirum Erode Foundation, where Learners work with real patients under supervision. The number of partner hospitals is not published here because no verified count exists."
+    },
+    {
+        question: "How can I check that a college really trains students in a hospital?",
+        answer: "Ask for three things in writing: the name of each training hospital, how many months you spend there, and who supervises you. Then visit one of them before you pay. At JKKN College of Allied Health Sciences, ask the admission office for the current hospital list."
     },
     {
         question: "What learning lab facilities are available at JKKN AHS College?",
