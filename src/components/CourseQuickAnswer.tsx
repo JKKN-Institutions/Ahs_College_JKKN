@@ -1,4 +1,5 @@
 import type { CourseQuickFacts } from "@/lib/course-quick-facts";
+import { PARTNER_HOSPITALS } from "@/lib/course-fee-and-training";
 
 /**
  * Short "course details" answer near the top of an AHS course page: a plain-words meaning line,
@@ -26,6 +27,11 @@ export function CourseQuickAnswer({ facts }: { facts: CourseQuickFacts }) {
           internship under the TN Dr. M.G.R. Medical University. Eligibility: {facts.eligibility} JKKN has{" "}
           {facts.seats} seats; {facts.total} Tamil Nadu colleges offer it (university list {facts.listYear})
           {govtText}.
+        </p>
+        <p className="text-gray-900 text-base leading-relaxed mt-3">
+          <strong>Fee and training:</strong> The management quota fee is ₹{facts.feePerYear.toLocaleString("en-IN")} a
+          year (2026-27), with uniform and hospital training included. The government quota fee is as per government
+          norms. Learners train at partner hospitals including {PARTNER_HOSPITALS}.
         </p>
         <a
           href={`#${facts.listAnchor}`}

@@ -14,8 +14,9 @@ import { OT_LIST_SOURCE, OT_GOVT_COLLEGES, OT_JKKN_SEATS } from "./ot-colleges-t
 import { RAD_LIST_SOURCE, RAD_GOVT_COLLEGES, RAD_JKKN_SEATS } from "./radiology-colleges-tn";
 import { AE_LIST_SOURCE, AE_GOVT_COLLEGES, AE_JKKN_SEATS } from "./emergency-colleges-tn";
 import { MRS_LIST_SOURCE, MRS_JKKN_SEATS } from "./medical-record-colleges-tn";
+import { COURSE_ANNUAL_FEE } from "./course-fee-and-training";
 
-export type CourseQuickFacts = {
+type BaseFacts = {
   /** Official full name, used in the heading. */
   heading: string;
   /** Short form used inside the answer sentence. */
@@ -31,9 +32,14 @@ export type CourseQuickFacts = {
   listAnchor: string;
 };
 
+export type CourseQuickFacts = BaseFacts & {
+  /** Management-quota fee per year, from course-fee-and-training.ts. */
+  feePerYear: number;
+};
+
 const PCB = "Class 12 with English and Physics, Chemistry, Biology (or Botany and Zoology).";
 
-export const COURSE_QUICK_FACTS: Record<string, CourseQuickFacts> = {
+const BASE_FACTS: Record<string, BaseFacts> = {
   "cardiac-technology": {
     heading: "B.Sc Cardiac Technology",
     shortName: "B.Sc Cardiac Technology",
@@ -143,3 +149,7 @@ export const COURSE_QUICK_FACTS: Record<string, CourseQuickFacts> = {
     listAnchor: "medical-record-science-colleges-tamil-nadu",
   },
 };
+
+export const COURSE_QUICK_FACTS: Record<string, CourseQuickFacts> = Object.fromEntries(
+  Object.entries(BASE_FACTS).map(([slug, facts]) => [slug, { ...facts, feePerYear: COURSE_ANNUAL_FEE[slug] }]),
+);

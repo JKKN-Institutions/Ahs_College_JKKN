@@ -9,6 +9,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { motion } from "framer-motion";
 import { IndianRupee, Phone, Mail, ChevronDown, ChevronUp, Info } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
+import { COURSE_ANNUAL_FEE } from "@/lib/course-fee-and-training";
 
 // Seat counts are the intake SANCTIONED BY THE UNIVERSITY, read from the TNMGRMU allied-health
 // affiliation list `FINALAHSWEBSITEUPDATIONsep72026.pdf` (updated 7 Sep 2026), entry #146 / code 825,
@@ -22,63 +23,63 @@ const programs = [
     href: "/cardiac-technology",
     duration: "3+1 Years",
     sanctionedSeats: 7,
-    annualFee: 170000,
+    annualFee: COURSE_ANNUAL_FEE["cardiac-technology"],
   },
   {
     name: "Bachelor of Dialysis Therapy Technology (B.DTT)",
     href: "/dialysis-technology",
     duration: "3+1 Years",
     sanctionedSeats: 5,
-    annualFee: 110000,
+    annualFee: COURSE_ANNUAL_FEE["dialysis-technology"],
   },
   {
     name: "Bachelor of Medical Radiology and Imaging Technology (B.MRIT)",
     href: "/radiology-imaging-technology",
     duration: "3+1 Years",
     sanctionedSeats: 5,
-    annualFee: 130000,
+    annualFee: COURSE_ANNUAL_FEE["radiology-imaging-technology"],
   },
   {
     name: "Bachelor of Anaesthesia and Operation Theatre Technology (B.AOTT)",
     href: "/operation-theatre-anaesthesia",
     duration: "3+1 Years",
     sanctionedSeats: 10,
-    annualFee: 170000,
+    annualFee: COURSE_ANNUAL_FEE["operation-theatre-anaesthesia"],
   },
   {
     name: "Bachelor of Respiratory Technology (B.RT)",
     href: "/respiratory-therapy",
     duration: "3+1 Years",
     sanctionedSeats: 10,
-    annualFee: 110000,
+    annualFee: COURSE_ANNUAL_FEE["respiratory-therapy"],
   },
   {
     name: "Bachelor of Physician Associates (B.PA)",
     href: "/physician-assistant",
     duration: "3+1 Years",
     sanctionedSeats: 10,
-    annualFee: 130000,
+    annualFee: COURSE_ANNUAL_FEE["physician-assistant"],
   },
   {
     name: "B.Sc Critical Care Technology",
     href: "/critical-care-technology",
     duration: "3+1 Years",
     sanctionedSeats: 10,
-    annualFee: 110000,
+    annualFee: COURSE_ANNUAL_FEE["critical-care-technology"],
   },
   {
     name: "Bachelor of Science in Health Information Management (B.Sc. HIM)",
     href: "/medical-record-science",
     duration: "3+1 Years",
     sanctionedSeats: 15,
-    annualFee: 60000,
+    annualFee: COURSE_ANNUAL_FEE["medical-record-science"],
   },
   {
     name: "Bachelor of Emergency Medical Technologist (Paramedic)",
     href: "/accident-emergency-care",
     duration: "3+1 Years",
     sanctionedSeats: 10,
-    annualFee: 110000,
+    annualFee: COURSE_ANNUAL_FEE["accident-emergency-care"],
   },
 ];
 
