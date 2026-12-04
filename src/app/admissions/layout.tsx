@@ -1,7 +1,7 @@
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
-  title: "Admission 2026-27 | JKKN Allied Health Sciences College Tamil Nadu",
+  title: "Allied Health Sciences Admission 2026-27 | JKKN, Tamil Nadu",
   description: "Apply for BSc Allied Health Sciences admission 2026-27 at JKKN College, Tamil Nadu. 9 programs, GQ As Per Government Norm, MQ 60K-1.7L, placement support. Apply now!",
   path: "/admissions",
   keywords: [

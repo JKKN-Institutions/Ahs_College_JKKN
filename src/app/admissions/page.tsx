@@ -150,7 +150,7 @@ const faqSchema = {
 const speakableSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "Admission 2026-27 | JKKN Allied Health Sciences College Tamil Nadu",
+  "name": "Allied Health Sciences Admission 2026-27 | JKKN, Tamil Nadu",
   "url": "https://ahs.jkkn.ac.in/admissions",
   "speakable": {
     "@type": "SpeakableSpecification",
