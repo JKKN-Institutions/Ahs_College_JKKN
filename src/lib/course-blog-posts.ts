@@ -4,7 +4,14 @@
  * Lives at /course-blog/[slug]. Content components in src/app/course-blog/_content/{slug}.tsx
  */
 
-export type CourseBlogFAQ = { q: string; a: string };
+export type CourseBlogFAQ = {
+  q: string;
+  a: string;
+  /** Spoken Tanglish form of the question, shown on the page as "Also asked"; not part of the JSON-LD. */
+  voice?: string;
+  /** Show this answer open above the article instead of inside the FAQ list at the end. */
+  lead?: boolean;
+};
 
 export type CourseBlogPost = {
   slug: string;
@@ -41,7 +48,7 @@ export const courseBlogPosts: CourseBlogPost[] = [
     courseName: "B.Sc Cardiac Care Technology",
     category: "Career Guide",
     publishedDate: "2026-05-16",
-    modifiedDate: "2026-10-30",
+    modifiedDate: "2026-12-15",
     readTimeMinutes: 11,
     author: "JKKN AHS Academic Team",
     keywords: [
@@ -64,8 +71,11 @@ export const courseBlogPosts: CourseBlogPost[] = [
     ],
     faqs: [
       {
-        q: "Is cardiac care technology a good career in India?",
-        a: "It suits learners who want hands-on clinical work: cardiac technologists perform ECGs, echocardiograms and stress tests and assist cardiologists in the cath lab. JKKN publishes no placement or salary figure, so check current job notices for openings and pay.",
+        // WHO fact sheet "Cardiovascular diseases (CVDs)", 31 July 2025.
+        q: "Is cardiac technology a good career in India?",
+        a: "Yes, cardiac technology is a good career if you like hands-on hospital work: ECGs, echocardiograms, stress tests and cath lab support for cardiologists. Cardiovascular disease is the leading cause of death worldwide (WHO). Pay and openings vary by hospital and city. JKKN College of Allied Health Sciences offers this as a B.Sc (3+1 years).",
+        voice: "Cardiac technology nalla career ah?",
+        lead: true,
       },
       {
         q: "What does a cardiac technologist do?",

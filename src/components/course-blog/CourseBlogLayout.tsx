@@ -19,6 +19,8 @@ const formatDate = (iso: string) =>
 
 export default function CourseBlogLayout({ post, children }: Props) {
   const related = getRelatedCourseBlogPosts(post.slug, 3);
+  const leadFaq = post.faqs.find((f) => f.lead);
+  const listFaqs = post.faqs.filter((f) => !f.lead);
   const coursePath = `/${post.courseSlug}`;
   const admissionPath = `/admissions/${post.courseSlug}`;
 
@@ -101,6 +103,22 @@ export default function CourseBlogLayout({ post, children }: Props) {
       <div className="max-w-6xl mx-auto px-5 md:px-8 mt-10 md:mt-14 grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-10">
         {/* Article column */}
         <div>
+          {/* Lead question answered in the open; only posts with a `lead` FAQ show it. */}
+          {leadFaq && (
+            <section
+              id="quick-answer"
+              className="mb-10 scroll-mt-24 bg-white rounded-2xl border border-[#0b6d41]/15 shadow-sm p-5 md:p-7"
+            >
+              <h2 className="faq-question text-xl md:text-2xl font-bold text-[#0b6d41] mb-3">
+                {leadFaq.q}
+              </h2>
+              <p className="faq-answer text-gray-900 text-base leading-relaxed">{leadFaq.a}</p>
+              {leadFaq.voice && (
+                <p className="text-xs text-[#0b6d41] mt-3">Also asked: {leadFaq.voice}</p>
+              )}
+            </section>
+          )}
+
           <div
             className="text-[15px] md:text-base leading-[1.75] text-gray-800
               [&_h2]:text-2xl md:[&_h2]:text-3xl [&_h2]:font-bold [&_h2]:text-[#1a1a1a] [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:scroll-mt-24 [&_h2]:leading-tight
@@ -126,7 +144,7 @@ export default function CourseBlogLayout({ post, children }: Props) {
               Frequently Asked Questions
             </h2>
             <div className="space-y-3">
-              {post.faqs.map((faq, idx) => (
+              {listFaqs.map((faq, idx) => (
                 <details
                   key={idx}
                   className="group bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden"
