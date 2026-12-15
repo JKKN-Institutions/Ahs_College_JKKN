@@ -134,7 +134,7 @@ function Hero({ course }: { course: AdmissionCourse }) {
 
 function StatBox({ icon, label, value, highlight }: { icon: React.ReactNode; label: string; value: string; highlight?: boolean }) {
     return (
-        <div className={`rounded-xl p-4 border ${highlight ? "bg-[#0b6d41] text-white border-[#0b6d41]" : "bg-white border-gray-100"}`}>
+        <div className={`rounded-xl p-4 border last:col-span-2 sm:last:col-span-1 ${highlight ? "bg-[#0b6d41] text-white border-[#0b6d41]" : "bg-white border-gray-100"}`}>
             <div className={`flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider mb-1.5 ${highlight ? "text-white/80" : "text-gray-500"}`}>
                 {icon} {label}
             </div>
@@ -146,7 +146,7 @@ function StatBox({ icon, label, value, highlight }: { icon: React.ReactNode; lab
 function StatsStrip({ course }: { course: AdmissionCourse }) {
     return (
         <section className="relative z-20 -mt-8 px-4 pb-2">
-            <div className="max-w-5xl mx-auto grid grid-cols-3 gap-3">
+            <div className="max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-3 gap-3">
                 <StatBox icon={<Clock className="w-4 h-4" />} label="Duration" value={course.duration} />
                 <StatBox icon={<IndianRupee className="w-4 h-4" />} label="MQ Fee" value={course.mqFee} highlight />
                 <StatBox icon={<Users className="w-4 h-4" />} label="Seats" value={course.seats} />
