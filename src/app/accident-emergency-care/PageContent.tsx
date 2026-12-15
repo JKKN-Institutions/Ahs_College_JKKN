@@ -180,7 +180,7 @@ function HeroSection() {
                     <h1 className="text-4xl md:text-6xl font-black mb-6 leading-tight text-[#0b6d41]">
                         Bachelor of Emergency Medical Technologist (Paramedic)
                     </h1>
-                    <p className="text-base md:text-lg font-semibold text-gray-500 -mt-4 mb-6">Formerly B.Sc Accident &amp; Emergency Care Technology</p>
+                    <p className="text-base md:text-lg font-semibold text-gray-500 -mt-4 mb-6">Formerly B.Sc Accident &amp; Emergency Care Technology (AECT)</p>
                     <p className="text-gray-600 text-lg mb-8 leading-relaxed">
                         Embark on a life-saving career in emergency medicine. Our comprehensive 3 Years + 1 Year Internship program prepares Learners to become skilled emergency care technologists, mastering trauma management, emergency response, critical care, advanced life support, disaster management, and pre-hospital emergency care.
                     </p>
@@ -613,6 +613,7 @@ function FAQSection() {
                         </h3>
                         <div className={`faq-answer p-6 pt-0 text-gray-600 text-sm leading-relaxed ${openIndex === i ? "" : "hidden"}`}>
                                         {faq.a}
+                                        {faq.voice && <p className="text-xs text-[#0b6d41] mt-1">Also asked: {faq.voice}</p>}
                         </div>
                     </div>
                 ))}
