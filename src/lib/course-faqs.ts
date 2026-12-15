@@ -5,7 +5,12 @@
 // schema promised was absent from the rendered page. Measured 2026-09-18: 0 of 59 course
 // FAQ answers were present in the server HTML. One array now feeds both.
 
-export type CourseFaq = { q: string; a: string };
+export type CourseFaq = {
+  q: string;
+  a: string;
+  /** Spoken Tanglish form of the question, shown under the answer as "Also asked"; not part of the JSON-LD. */
+  voice?: string;
+};
 
 export const COURSE_FAQS: Record<string, readonly CourseFaq[]> = {
   "cardiac-technology": [
@@ -24,6 +29,8 @@ export const COURSE_FAQS: Record<string, readonly CourseFaq[]> = {
     { q: "Which are the top colleges for B.Sc Cardiac Technology in Tamil Nadu?", a: "The official sources are lists of colleges and seats, not a top 10: the Tamil Nadu Dr. M.G.R. Medical University's list of affiliated colleges (87 for this course, 2025-26) and the Selection Committee's 2026-27 seat list (13 government colleges, 182 seats). When you compare colleges, check that the college is on the university list, how many sanctioned seats it has, and where the hospital training happens. JKKN College of Allied Health Sciences in Komarapalayam, Namakkal district, is on the university list with 7 seats." },
   ],
   "dialysis-technology": [
+    // Name and duration: Tamil Nadu allied prospectus 2026-27, G.O. (D) No.710, 18-06-2026.
+    { q: "What is the full form of the DTT (B.DTT) course in allied health?", a: "In medical and allied health courses, DTT stands for Dialysis Therapy Technology. B.DTT is Bachelor of Dialysis Therapy Technology, the name in Tamil Nadu's 2026-27 allied health prospectus. JKKN College of Allied Health Sciences, Komarapalayam, earlier listed this course as B.Sc Dialysis Technology (B.Sc DT). It runs 3 years plus a one-year compulsory internship.", voice: "DTT course full form enna?" },
     { q: "Is Bachelor of Dialysis Therapy Technology (B.DTT) the same as B.Sc Dialysis Technology?", a: "Yes. Bachelor of Dialysis Therapy Technology (B.DTT) is the new official name, from the 2026-27 admission session, of the course JKKN College of Allied Health Sciences earlier listed as B.Sc Dialysis Technology. It runs 3 years plus a one-year compulsory internship." },
     { q: "What is Bachelor of Dialysis Therapy Technology (B.DTT) at JKKN College Tamil Nadu?", a: "B.DTT is a four-year degree training professionals in hemodialysis, peritoneal dialysis, and renal replacement therapy at JKKN College." },
     { q: "What are the eligibility requirements for Bachelor of Dialysis Therapy Technology (B.DTT) in Tamil Nadu?", a: "Candidates need Plus Two (10+2) with English and Physics, Chemistry and Biology (or Botany and Zoology). The Tamil Nadu 2026-27 allied prospectus sets no minimum percentage for this course. Minimum age is 17 years by 31 December 2026." },

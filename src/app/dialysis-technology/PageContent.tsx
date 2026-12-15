@@ -614,6 +614,7 @@ function FAQSection() {
                             </h3>
                             <div className={`faq-answer p-6 pt-0 text-gray-600 text-sm leading-relaxed ${openIndex === i ? "" : "hidden"}`}>
                                             {faq.a}
+                                            {faq.voice && <p className="text-xs text-[#0b6d41] mt-1">Also asked: {faq.voice}</p>}
                             </div>
                         </div>
                     ))}
