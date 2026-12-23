@@ -44,7 +44,7 @@ export function Hero() {
                     >
                         <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-3 sm:px-4 py-1.5 rounded-full text-white text-xs font-semibold mb-3 sm:mb-4 border border-white/30 shadow-lg">
                             <span className="bg-[#ffde59] text-[#0b6d41] px-2 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider">New</span>
-                            <span>Admissions Open for 2026-27</span>
+                            <span>Admission Enquiries Open for 2027-28</span>
                         </div>
 
                         <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-3xl xl:text-4xl font-black text-white leading-[1.2] mb-3 sm:mb-4">
@@ -63,7 +63,7 @@ export function Hero() {
                                 sourcePage="call-gate-home-hero"
                                 intent="call"
                                 fallbackHref={siteConfig.admissionFormUrl}
-                                fallbackLabel="Apply for 2026-27"
+                                fallbackLabel="Enquire for 2027-28"
                                 className="w-full sm:w-auto px-5 sm:px-6 py-2.5 bg-white text-[#0b6d41] rounded-full font-semibold transition-all hover:bg-white/90 hover:shadow-2xl hover:scale-105 flex items-center justify-center gap-2 text-sm min-h-[44px]"
                             >
                                 Call Counsellor
@@ -191,8 +191,8 @@ export function Hero() {
                             📅
                         </div>
                         <div>
-                            <h3 className="text-[10px] sm:text-xs font-bold text-[#1a5f7a] mb-0.5">Admission Open</h3>
-                            <p className="text-gray-700 font-semibold text-[10px] sm:text-xs">2026-27 Batch Now</p>
+                            <h3 className="text-[10px] sm:text-xs font-bold text-[#1a5f7a] mb-0.5">Admission 2027-28</h3>
+                            <p className="text-gray-700 font-semibold text-[10px] sm:text-xs">Enquiries Open</p>
                         </div>
                     </div>
                 </motion.div>

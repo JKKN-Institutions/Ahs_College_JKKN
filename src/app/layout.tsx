@@ -20,7 +20,7 @@ const poppins = Poppins({
   variable: "--font-poppins",
 });
 
-const LAST_UPDATED = "2026-03-28";
+const LAST_UPDATED = "2026-12-23";
 
 // ANALYTICS_OFF=1 at build time is for a LOCAL test build only (the 2026-11-04 test of the Call /
 // WhatsApp gate runs `next start` on this laptop). Vercel never sets it, so production and preview
@@ -48,7 +48,7 @@ export const metadata = {
       "allied health sciences college near salem",
       "bsc cardiac technology college tamil nadu",
       "bsc radiology college tamil nadu",
-      "allied health sciences admission 2026",
+      "allied health sciences admission 2027",
     ],
   }),
 };

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NEXT_YEAR_FEE_NOTE } from "@/lib/admission-year";
 
 // Seats from The Tamil Nadu Dr. M.G.R. Medical University AHS list 2025-26 (code 825, updated
 // 07-09-2026); fees from /admissions (2026-27). Lifted out of /namakkal so every city page that
@@ -52,7 +53,8 @@ export default function SeatsFeesSection() {
         <p className="text-xs text-gray-500 mt-4 leading-relaxed">
           Seats: The Tamil Nadu Dr. M.G.R. Medical University, AHS affiliated colleges 2025-26,
           institution code 825. Fees: JKKN College of Allied Health Sciences fee structure 2026-27
-          (see <Link href="/admissions" className="text-[#006837] font-semibold hover:underline">admissions</Link>).
+          (see <Link href="/admissions" className="text-[#006837] font-semibold hover:underline">admissions</Link>).{" "}
+          {NEXT_YEAR_FEE_NOTE}
         </p>
         <p className="text-xs text-gray-500 mt-2 leading-relaxed">
           Institution: the university lists these courses under J.K.K. Nattraja Dental College &amp;

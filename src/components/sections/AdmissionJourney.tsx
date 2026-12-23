@@ -9,7 +9,7 @@ export function AdmissionJourney() {
     const eligibilityCriteria = [
         "+2 with Physics, Chemistry & Biology (PCB)",
         "No minimum percentage, except Health Information Management: 50% (40% for BC, BCM, MBC, DNC, SC, SCA and ST)",
-        "Age: 17 years or above as on 31st December 2026",
+        "Age: 17 years or above as on 31st December of the admission year",
         "Indian nationals and NRI candidates eligible",
         "NEET score not mandatory (merit-based admission)"
     ];
@@ -40,7 +40,7 @@ export function AdmissionJourney() {
                         Start Your Healthcare Journey
                     </h2>
                     <p className="text-gray-600 max-w-3xl mx-auto text-sm sm:text-base px-4">
-                        Applications are open for the 2026-27 learning year. Secure your seat in Tamil Nadu's leading Allied Health Sciences institution.
+                        Admission enquiries are open for the 2027-28 learning year. Secure your seat in Tamil Nadu's leading Allied Health Sciences institution.
                     </p>
                 </div>
 

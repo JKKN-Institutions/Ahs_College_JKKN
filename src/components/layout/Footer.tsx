@@ -3,6 +3,9 @@
 import React from 'react';
 import { Facebook, Twitter, Instagram, Linkedin, Youtube } from 'lucide-react';
 
+// 2027 is the floor (user's choice, 2026-12-23); later years follow the build date.
+const COPYRIGHT_YEAR = Math.max(2027, new Date().getFullYear());
+
 export function Footer() {
     const institutions = [
         {
@@ -193,8 +196,8 @@ export function Footer() {
 
                 {/* Bottom Copyright */}
                 <div className="pt-4 sm:pt-6 border-t border-white/20 text-center">
-                    <p className="text-white/80 text-xs sm:text-sm">
-                        © 2026 JKKN Allied Health Sciences. All rights reserved.
+                    <p className="text-white/80 text-xs sm:text-sm" suppressHydrationWarning>
+                        © {COPYRIGHT_YEAR} JKKN Allied Health Sciences. All rights reserved.
                     </p>
                 </div>
             </div>

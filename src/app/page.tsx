@@ -41,7 +41,7 @@ const howToSchema = {
   "@context": "https://schema.org",
   "@type": "HowTo",
   "name": "How to Apply for B.Sc Allied Health Sciences at JKKN College",
-  "description": "Step-by-step admission process for B.Sc Allied Health Sciences programs at JKKN College of Allied Health Sciences, Komarapalayam, Tamil Nadu. Applications open for 2026-27 academic year.",
+  "description": "Step-by-step admission process for B.Sc Allied Health Sciences programs at JKKN College of Allied Health Sciences, Komarapalayam, Tamil Nadu. Admission enquiries are open for the 2027-28 academic year.",
   "totalTime": "P3D",
   "estimatedCost": {
     "@type": "MonetaryAmount",
@@ -68,7 +68,7 @@ const howToSchema = {
       "@type": "HowToStep",
       "position": 2,
       "name": "Document Verification",
-      "text": "Submit original documents for verification either online or in-person at the JKKN campus. The admissions team will verify your 10+2 marks, subject eligibility (Health Information Management also needs 50%, or 40% for BC, BCM, MBC, DNC, SC, SCA and ST), and age requirement (17 by 31 December 2026).",
+      "text": "Submit original documents for verification either online or in-person at the JKKN campus. The admissions team will verify your 10+2 marks, subject eligibility (Health Information Management also needs 50%, or 40% for BC, BCM, MBC, DNC, SC, SCA and ST), and age requirement (17 by 31 December of the admission year).",
       "url": "https://ahs.jkkn.ac.in/#admissions"
     },
     {
@@ -103,7 +103,7 @@ const speakableSchema = {
     "cssSelector": [".faq-answer", ".snippet-answer", ".voice-answer", "h1", "h2"]
   },
   "datePublished": "2024-01-01",
-  "dateModified": "2026-03-28"
+  "dateModified": "2026-12-23"
 };
 
 const courses = [
@@ -129,7 +129,7 @@ const courseGraphSchema = {
     "timeRequired": "P4Y",
     "educationalCredentialAwarded": c.name,
     "occupationalCredentialAwarded": c.occupation,
-    "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "In-Person", "startDate": "2026-08-01" },
+    "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "In-Person" },
     "offers": { "@type": "Offer", "category": "Tuition", "price": c.price, "priceCurrency": "INR", "priceValidUntil": "2027-03-31", "availability": "https://schema.org/InStock" }
   }))
 };
