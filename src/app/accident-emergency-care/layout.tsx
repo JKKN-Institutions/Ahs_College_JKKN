@@ -10,7 +10,7 @@ export const metadata = createPageMetadata({
     "bsc accident and emergency care technology colleges in tamilnadu",
     "trauma care technology course",
     "emergency medical technician course tamilnadu",
-    "bsc emergency care admission 2026",
+    "bsc emergency care admission 2027",
     "emt training college namakkal",
     "accident emergency care technology course",
     "government bsc accident and emergency care technology colleges in tamilnadu",
@@ -34,11 +34,10 @@ const courseSchema = {
   "educationalCredentialAwarded": "Bachelor of Science (B.Sc)",
   "timeRequired": "P4Y",
   "inLanguage": "en",
-  "coursePrerequisites": "10+2 or equivalent with English and Physics, Chemistry and Biology (or Botany and Zoology). No minimum percentage under the TN allied prospectus 2026-27. Age 17 by 31 December 2026.",
+  "coursePrerequisites": "10+2 or equivalent with English and Physics, Chemistry and Biology (or Botany and Zoology). No minimum percentage under the TN allied prospectus 2026-27. Age 17 by 31 December of the admission year.",
   "hasCourseInstance": {
     "@type": "CourseInstance",
     "courseMode": "full-time",
-    "startDate": "2026-08-01",
     "location": {
       "@type": "Place",
       "name": "JKKN College of Allied Health Sciences",

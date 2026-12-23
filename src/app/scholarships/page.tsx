@@ -59,7 +59,7 @@ export default function ScholarshipsPage() {
           <Breadcrumb
             items={[
               { label: "Home", href: "/" },
-              { label: "Scholarships 2026-27" },
+              { label: "Scholarships" },
             ]}
             className="py-1"
           />
@@ -75,7 +75,7 @@ export default function ScholarshipsPage() {
             >
               <div className="inline-flex items-center gap-2 bg-white/10 text-white text-sm font-medium px-4 py-1.5 rounded-full mb-4">
                 <Award className="w-4 h-4" />
-                Learning Year 2026-27
+                For 2027-28 Admission
               </div>
               <h1 className="text-3xl md:text-4xl font-bold text-white mb-3">
                 Scholarships
@@ -145,7 +145,7 @@ export default function ScholarshipsPage() {
 
             {/* Note */}
             <p className="text-center text-xs text-gray-500 mt-8">
-              Scholarship details are as per the institution&apos;s scheme for 2026-27. Contact the admissions office to verify current eligibility criteria.
+              Scholarship details are as per the institution&apos;s scheme for 2026-27; the 2027-28 details will be added when they are announced. Contact the admissions office to verify current eligibility criteria.
             </p>
           </div>
         </section>

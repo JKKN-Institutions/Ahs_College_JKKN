@@ -81,7 +81,7 @@ export const cityPages: CityPage[] = [
       { name: "Salem", distance: "~45 km", href: "/salem" },
     ],
     metaDescription:
-      "JKKN AHS — just ~18 km from Tiruchengode. 9 UG allied health programmes, 82 university-sanctioned seats, placement support. Admissions open 2026-27.",
+      "JKKN AHS — just ~18 km from Tiruchengode. 9 UG allied health programmes, 82 university-sanctioned seats, placement support. Enquiries open for 2027-28.",
     extraKeywords: [
       "allied health science colleges in tiruchengode",
       "paramedical colleges in tiruchengode",
@@ -128,7 +128,7 @@ export const cityPages: CityPage[] = [
       { name: "Mettur", distance: "~45 km", href: "/mettur" },
     ],
     metaDescription:
-      "JKKN AHS — ~25 km from Sankagiri on NH-544. 9 UG allied health programmes, 82 university-sanctioned seats, placement support. Admissions open 2026-27.",
+      "JKKN AHS — ~25 km from Sankagiri on NH-544. 9 UG allied health programmes, 82 university-sanctioned seats, placement support. Enquiries open for 2027-28.",
     extraKeywords: [
       "allied health science colleges in sankagiri",
       "paramedical colleges in sankagiri",
@@ -175,7 +175,7 @@ export const cityPages: CityPage[] = [
       { name: "Salem", distance: "~45 km", href: "/salem" },
     ],
     metaDescription:
-      "JKKN AHS — ~7 km from Bhavani, across the Cauvery. 9 UG allied health programmes, 82 university-sanctioned seats, placement support. Admissions open 2026-27.",
+      "JKKN AHS — ~7 km from Bhavani, across the Cauvery. 9 UG allied health programmes, 82 university-sanctioned seats, placement support. Enquiries open for 2027-28.",
     extraKeywords: [
       "allied health science colleges in bhavani",
       "paramedical colleges in bhavani",
@@ -222,7 +222,7 @@ export const cityPages: CityPage[] = [
       { name: "Trichy", distance: "~80 km", href: "/trichy" },
     ],
     metaDescription:
-      "JKKN AHS — ~65 km from Karur. 9 UG allied health programmes, 82 university-sanctioned seats, placement support, hostel. Admissions open 2026-27.",
+      "JKKN AHS — ~65 km from Karur. 9 UG allied health programmes, 82 university-sanctioned seats, placement support, hostel. Enquiries open for 2027-28.",
     extraKeywords: [
       "allied health science colleges in karur",
       "paramedical colleges in karur",
@@ -269,7 +269,7 @@ export const cityPages: CityPage[] = [
       { name: "Attur", distance: "~55 km", href: "/attur" },
     ],
     metaDescription:
-      "JKKN AHS — ~40 km from Rasipuram via Tiruchengode. 9 UG allied health programmes, 82 university-sanctioned seats, placement support. Admissions open 2026-27.",
+      "JKKN AHS — ~40 km from Rasipuram via Tiruchengode. 9 UG allied health programmes, 82 university-sanctioned seats, placement support. Enquiries open for 2027-28.",
     extraKeywords: [
       "allied health science colleges in rasipuram",
       "paramedical colleges in rasipuram",
@@ -315,7 +315,7 @@ export const cityPages: CityPage[] = [
       { name: "Namakkal", distance: "~75 km", href: "/namakkal" },
     ],
     metaDescription:
-      "JKKN AHS — ~90 km from Attur via Salem. 9 UG allied health programmes, 82 university-sanctioned seats, placement support, hostel. Admissions open 2026-27.",
+      "JKKN AHS — ~90 km from Attur via Salem. 9 UG allied health programmes, 82 university-sanctioned seats, placement support, hostel. Enquiries open for 2027-28.",
     extraKeywords: [
       "allied health science colleges near attur",
       "paramedical colleges near attur",
@@ -362,7 +362,7 @@ export const cityPages: CityPage[] = [
       { name: "Erode", distance: "~55 km", href: "/erode" },
     ],
     metaDescription:
-      "JKKN AHS is about 55 km from Mettur via Bhavani. Nine UG allied health programmes, 82 university-sanctioned seats and a hostel. Admissions 2026-27.",
+      "JKKN AHS is about 55 km from Mettur via Bhavani. Nine UG allied health programmes, 82 university-sanctioned seats and a hostel. Admission 2027-28.",
     extraKeywords: [
       "allied health science colleges near mettur",
       "paramedical colleges near mettur",
@@ -409,7 +409,7 @@ export const cityPages: CityPage[] = [
       { name: "Coimbatore", distance: "~85 km", href: "/coimbatore" },
     ],
     metaDescription:
-      "JKKN AHS — ~52 km from Gobichettipalayam. 9 UG allied health programmes, 82 university-sanctioned seats, placement support, hostel. Admissions open 2026-27.",
+      "JKKN AHS — ~52 km from Gobichettipalayam. 9 UG allied health programmes, 82 university-sanctioned seats, placement support, hostel. Enquiries open for 2027-28.",
     extraKeywords: [
       "allied health science colleges near gobichettipalayam",
       "paramedical colleges in gobichettipalayam",
@@ -457,7 +457,7 @@ export const cityPages: CityPage[] = [
       { name: "Salem", distance: "~125 km", href: "/salem" },
     ],
     metaDescription:
-      "JKKN AHS — all 9 UG allied health programmes with hostel, ~125 km from Trichy. 82 university-sanctioned seats, placement support. Admissions open 2026-27.",
+      "JKKN AHS — all 9 UG allied health programmes with hostel, ~125 km from Trichy. 82 university-sanctioned seats, placement support. Enquiries open for 2027-28.",
     extraKeywords: [
       "allied health science colleges in trichy",
       "paramedical colleges in trichy",
@@ -503,7 +503,7 @@ export const cityPages: CityPage[] = [
       { name: "Salem", distance: "~70 km", href: "/salem" },
     ],
     metaDescription:
-      "JKKN AHS — ~105 km from Dharmapuri via Salem. 9 UG allied health programmes, 82 university-sanctioned seats, placement support, hostel. Admissions open 2026-27.",
+      "JKKN AHS — ~105 km from Dharmapuri via Salem. 9 UG allied health programmes, 82 university-sanctioned seats, placement support, hostel. Admission 2027-28.",
     extraKeywords: [
       "allied health science colleges near dharmapuri",
       "paramedical colleges in dharmapuri",
@@ -549,7 +549,7 @@ export const cityPages: CityPage[] = [
       { name: "Vellore", distance: "~150 km", href: "/vellore" },
     ],
     metaDescription:
-      "JKKN AHS — ~150 km from Krishnagiri via Salem. 9 UG allied health programmes, 82 university-sanctioned seats, placement support, hostel. Admissions 2026-27.",
+      "JKKN AHS — ~150 km from Krishnagiri via Salem. 9 UG allied health programmes, 82 university-sanctioned seats, placement support, hostel. Admission 2027-28.",
     extraKeywords: [
       "allied health science colleges near krishnagiri",
       "paramedical colleges in krishnagiri",
@@ -595,7 +595,7 @@ export const cityPages: CityPage[] = [
       { name: "Salem", distance: "~200 km", href: "/salem" },
     ],
     metaDescription:
-      "JKKN AHS — 9 UG allied health programmes with hostel support for Vellore students. 82 university-sanctioned seats, placement support. Admissions open 2026-27.",
+      "JKKN AHS — 9 UG allied health programmes with hostel support for Vellore students. 82 university-sanctioned seats, placement support. Admission 2027-28.",
     extraKeywords: [
       "allied health science colleges for vellore students",
       "paramedical colleges near vellore",
@@ -641,7 +641,7 @@ export const cityPages: CityPage[] = [
       { name: "Namakkal", distance: "~150 km", href: "/namakkal" },
     ],
     metaDescription:
-      "JKKN AHS — 9 UG allied health programmes with hostel for Madurai students. 82 university-sanctioned seats, placement support. Admissions open 2026-27.",
+      "JKKN AHS — 9 UG allied health programmes with hostel for Madurai students. 82 university-sanctioned seats, placement support. Enquiries open for 2027-28.",
     extraKeywords: [
       "allied health science colleges for madurai students",
       "paramedical colleges near madurai",
@@ -701,7 +701,7 @@ export function buildCityFaqs(city: CityPage): CityFAQ[] {
     ...city.extraFaqs,
     {
       q: "What are the eligibility requirements for allied health science courses?",
-      a: "Under the Tamil Nadu 2026-27 allied health prospectus, you need a Class 12 pass with English and Physics, Chemistry and Biology (or Botany and Zoology), and must be 17 by 31 December 2026; NEET is not required. For eight of JKKN's nine courses the prospectus sets no minimum percentage. Health Information Management needs 50% (40% for BC, BCM, MBC, DNC, SC, SCA and ST candidates) and also accepts Commerce or Arts; Anaesthesia and Operation Theatre Technology also accepts Mathematics.",
+      a: "Under the Tamil Nadu 2026-27 allied health prospectus, you need a Class 12 pass with English and Physics, Chemistry and Biology (or Botany and Zoology), and must be 17 by 31 December of the admission year; NEET is not required. For eight of JKKN's nine courses the prospectus sets no minimum percentage. Health Information Management needs 50% (40% for BC, BCM, MBC, DNC, SC, SCA and ST candidates) and also accepts Commerce or Arts; Anaesthesia and Operation Theatre Technology also accepts Mathematics.",
     },
     {
       q: "What are the fees for BSc allied health science in Tamil Nadu?",
@@ -713,7 +713,7 @@ export function buildCityFaqs(city: CityPage): CityFAQ[] {
     },
     {
       q: "How can I apply for admission at JKKN AHS?",
-      a: "You can apply online through the official website at https://ahs.jkkn.ac.in/ or visit the campus directly. Admissions for 2026-27 are currently open. Contact the admission office for guidance.",
+      a: "You can apply online through the official website at https://ahs.jkkn.ac.in/ or visit the campus directly. Enquiries for 2027-28 are open. Contact the admission office for guidance.",
     },
   ];
 }
@@ -860,7 +860,7 @@ export function buildCitySchemas(city: CityPage): object[] {
     description: `Step-by-step admission process for BSc Allied Health Sciences at JKKN College of Allied Health Sciences, near ${cityName}.`,
     totalTime: "P14D",
     step: [
-      { "@type": "HowToStep", position: 1, name: "Check Eligibility", text: "Check that you have passed Class 12 with English and Physics, Chemistry and Biology (or Botany and Zoology) and will be 17 by 31 December 2026. Health Information Management needs 50% (40% for BC, BCM, MBC, DNC, SC, SCA and ST); the other courses set no minimum percentage." },
+      { "@type": "HowToStep", position: 1, name: "Check Eligibility", text: "Check that you have passed Class 12 with English and Physics, Chemistry and Biology (or Botany and Zoology) and will be 17 by 31 December of the admission year. Health Information Management needs 50% (40% for BC, BCM, MBC, DNC, SC, SCA and ST); the other courses set no minimum percentage." },
       { "@type": "HowToStep", position: 2, name: "Apply Online", text: "Visit https://www.jkkn.ai/apply/jkkn-admission-2026 and fill out the online application form with your personal and academic details." },
       { "@type": "HowToStep", position: 3, name: "Submit Documents", text: "Upload or submit 12th mark sheet, community certificate, Aadhaar card, passport-size photos, and transfer certificate." },
       { "@type": "HowToStep", position: 4, name: "Attend Counselling", text: "Attend the admission counselling session at JKKN campus or online. Select your preferred BSc programme from 9 available options." },

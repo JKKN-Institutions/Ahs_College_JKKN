@@ -13,7 +13,7 @@ export const metadata = createPageMetadata({
     "health information management course",
     "medical coding course tamilnadu",
     "icd-10 training college",
-    "bsc medical records admission 2026",
+    "bsc medical records admission 2027",
     "medical record science course namakkal"
   ],
   ogImage: { url: "https://ahs.jkkn.ac.in/medical-record-science-hero.webp", width: 1200, height: 630, alt: "Bachelor of Science in Health Information Management (B.Sc. HIM) at JKKN College" },
@@ -34,11 +34,10 @@ const courseSchema = {
   "educationalCredentialAwarded": "Bachelor of Science (B.Sc)",
   "timeRequired": "P4Y",
   "inLanguage": "en",
-  "coursePrerequisites": "10+2 or equivalent with English and Physics, Chemistry and Biology (or Botany and Zoology), or Commerce or Arts. Minimum 50% aggregate (40% for BC, BCM, MBC, DNC, SC, SCA and ST). Age 17 by 31 December 2026.",
+  "coursePrerequisites": "10+2 or equivalent with English and Physics, Chemistry and Biology (or Botany and Zoology), or Commerce or Arts. Minimum 50% aggregate (40% for BC, BCM, MBC, DNC, SC, SCA and ST). Age 17 by 31 December of the admission year.",
   "hasCourseInstance": {
     "@type": "CourseInstance",
     "courseMode": "full-time",
-    "startDate": "2026-08-01",
     "location": {
       "@type": "Place",
       "name": "JKKN College of Allied Health Sciences",

@@ -10,6 +10,7 @@ import { motion } from "framer-motion";
 import { IndianRupee, Phone, Mail, ChevronDown, ChevronUp, Info } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 import { COURSE_ANNUAL_FEE } from "@/lib/course-fee-and-training";
+import { NEXT_YEAR_FEE_NOTE } from "@/lib/admission-year";
 
 // Seat counts are the intake SANCTIONED BY THE UNIVERSITY, read from the TNMGRMU allied-health
 // affiliation list `FINALAHSWEBSITEUPDATIONsep72026.pdf` (updated 7 Sep 2026), entry #146 / code 825,
@@ -140,7 +141,8 @@ export default function FeeStructurePage() {
             <span>
               <strong>Government Quota (GQ)</strong> fees: As Per Government Norm.{" "}
               <strong>Management Quota (MQ)</strong> fees shown are per annum, include uniform and hospital training, and remain the same across all 4 years of the program.{" "}
-              <strong>College bus</strong>: ₹5,500 per year for all routes.
+              <strong>College bus</strong>: ₹5,500 per year for all routes.{" "}
+              {NEXT_YEAR_FEE_NOTE}
             </span>
           </div>
         </div>

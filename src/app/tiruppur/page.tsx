@@ -55,7 +55,7 @@ export default function TiruppurPage() {
           },
           {
             q: "How can I apply for admission at JKKN AHS?",
-            a: "You can apply online through the official website at https://ahs.jkkn.ac.in/ or visit the campus directly. Admissions for 2026-27 are currently open. Contact the admission office for guidance.",
+            a: "You can apply online through the official website at https://ahs.jkkn.ac.in/ or visit the campus directly. Enquiries for 2027-28 are open. Contact the admission office for guidance.",
           },
           {
             q: "What are the fees for BSc allied health science in Tamil Nadu?",
@@ -71,7 +71,7 @@ export default function TiruppurPage() {
           },
           {
             q: "What are the eligibility requirements for allied health science courses?",
-            a: "Under the Tamil Nadu 2026-27 allied health prospectus, you need a Class 12 pass with English and Physics, Chemistry and Biology (or Botany and Zoology), and must be 17 by 31 December 2026; NEET is not required. For eight of JKKN's nine courses the prospectus sets no minimum percentage. Health Information Management needs 50% (40% for BC, BCM, MBC, DNC, SC, SCA and ST candidates) and also accepts Commerce or Arts; Anaesthesia and Operation Theatre Technology also accepts Mathematics.",
+            a: "Under the Tamil Nadu 2026-27 allied health prospectus, you need a Class 12 pass with English and Physics, Chemistry and Biology (or Botany and Zoology), and must be 17 by 31 December of the admission year; NEET is not required. For eight of JKKN's nine courses the prospectus sets no minimum percentage. Health Information Management needs 50% (40% for BC, BCM, MBC, DNC, SC, SCA and ST candidates) and also accepts Commerce or Arts; Anaesthesia and Operation Theatre Technology also accepts Mathematics.",
           },
           {
             q: "How does Tiruppur's garment industry create healthcare career opportunities?",
@@ -103,7 +103,7 @@ function TopBanner() {
     <div className="bg-[#006837] text-white py-2 px-4 flex items-center justify-center gap-4 text-sm flex-wrap lg:-mt-20">
       <span className="flex items-center gap-2">
         <span className="w-2 h-2 rounded-full bg-green-400 inline-block"></span>
-        Admissions Open 2026-27
+        Enquiries Open 2027-28
       </span>
       <a
         href="tel:+919345855001"
@@ -125,7 +125,7 @@ function HeroSection() {
         {/* Badge */}
         <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-2 text-sm mb-8">
           <GraduationCap className="w-4 h-4" />
-          <span>Dr. M.G.R. Medical University Affiliated • Admissions Open</span>
+          <span>Dr. M.G.R. Medical University Affiliated • Enquiries Open 2027-28</span>
         </div>
 
         {/* Heading */}
@@ -167,7 +167,7 @@ function HeroSection() {
             rel="noopener noreferrer"
             className="px-8 py-4 bg-[#7cb983] text-white rounded-full font-bold text-sm hover:bg-[#6ba872] transition-colors"
           >
-            Apply Now — 2026-27
+            Enquire for 2027-28
           </a>
           <a
             href="tel:+919345855001"

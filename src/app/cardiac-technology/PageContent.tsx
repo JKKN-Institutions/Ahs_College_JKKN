@@ -360,7 +360,7 @@ function EligibilitySection() {
                         </h3>
                         <ul className="space-y-4">
                             {[
-                                "Age: Candidates must have completed 17 years of age on or before 31st December 2026.",
+                                "Age: Candidates must have completed 17 years of age on or before 31st December of the admission year.",
                                 "No NEET or entrance exam: government seats are ranked on Class 12 marks (TN allied prospectus 2026-27)",
                                 "Medical fitness certificate from registered practitioner",
                                 "Conduct certificate from last attended institution"
@@ -524,7 +524,7 @@ function CareerSection() {
                 the lever. Anchored here because the article is about careers and salary. */}
             <div className="max-w-4xl mx-auto px-4 mt-14 text-center">
               <p className="text-gray-900">
-                Want the full salary range, job roles and 2026 career outlook?{" "}
+                Want the full salary range, job roles and 2027 career outlook?{" "}
                 <Link
                   href="/course-blog/scope-of-cardiac-technology-in-india"
                   className="font-bold text-[#0b6d41] underline underline-offset-4 hover:text-[#12a15f] transition-colors"
@@ -601,7 +601,7 @@ function AdmissionProcessSection() {
                 re-read at B-11 on 2026-09-05. */}
             <div className="max-w-6xl mx-auto px-4 mt-14 text-center">
                 <p className="text-gray-900">
-                    Looking for exact fees, eligibility and 2026-27 application dates?{" "}
+                    Looking for exact fees, eligibility and 2027-28 admission details?{" "}
                     <Link
                         href="/admissions/cardiac-technology"
                         className="font-bold text-[#0b6d41] underline underline-offset-4 hover:text-[#12a15f] transition-colors"

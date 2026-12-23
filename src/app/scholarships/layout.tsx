@@ -1,11 +1,11 @@
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
-  title: "Scholarships 2026-27 | JKKN College of Allied Health Sciences",
-  description: "Scholarships available for BSc Allied Health Sciences learners at JKKN College — Trust Scholarship and Tamil Pudhalvan scheme details for 2026-27.",
+  title: "Scholarships for 2027-28 Admission | JKKN Allied Health",
+  description: "Scholarships available for BSc Allied Health Sciences learners at JKKN College — Trust Scholarship and Tamil Pudhalvan scheme details for 2027-28 admission.",
   path: "/scholarships",
   keywords: [
-    "JKKN AHS scholarship 2026",
+    "JKKN AHS scholarship 2027",
     "allied health science scholarship tamilnadu",
     "naan mudhalvan scholarship allied health",
     "trust scholarship jkkn",

@@ -7,6 +7,7 @@ import { siteConfig } from "@/lib/site-config";
 import { AHS_TN_TOTAL, AHS_TN_GOVT, AHS_LIST_SOURCE } from "@/lib/ahs-colleges-tn";
 import { JKKN_PARAMEDICAL_COURSES, JKKN_PARAMEDICAL_SEATS, JKKN_PARAMEDICAL_FEE_MIN, JKKN_PARAMEDICAL_FEE_MAX, inr } from "./courses";
 import { PARAMEDICAL_FAQS } from "./faqs";
+import { NEXT_YEAR_FEE_NOTE } from "@/lib/admission-year";
 
 // Server-rendered: every table row and FAQ answer is in the HTML a crawler receives.
 // About JKKN's own paramedical courses only - no list of other colleges (user decision 2026-09-24).
@@ -21,14 +22,14 @@ export default function ParamedicalCollegePage() {
         <section className="py-12 px-4">
           <div className="max-w-5xl mx-auto">
             <h1 className="text-3xl md:text-4xl font-black text-[#0b6d41] mb-4">
-              Paramedical College in Tamil Nadu - JKKN Paramedical Courses 2026-27
+              Paramedical College in Tamil Nadu - JKKN Paramedical Courses 2027-28
             </h1>
             <p className="snippet-answer text-gray-900 text-base leading-relaxed mb-4">
               JKKN College of Allied Health Sciences, a private college on NH-544 at Komarapalayam in Namakkal
               district, offers {JKKN_PARAMEDICAL_COURSES.length} four-year paramedical (allied health) courses with{" "}
               {JKKN_PARAMEDICAL_SEATS} seats sanctioned by The Tamil Nadu Dr. M.G.R. Medical University.
               Government-quota seats are allotted by the Tamil Nadu Selection Committee; management-quota fees are{" "}
-              {inr(JKKN_PARAMEDICAL_FEE_MIN)} to {inr(JKKN_PARAMEDICAL_FEE_MAX)} a year. Admissions for 2026-27 are open.
+              {inr(JKKN_PARAMEDICAL_FEE_MIN)} to {inr(JKKN_PARAMEDICAL_FEE_MAX)} a year. Enquiries for 2027-28 are open.
             </p>
             <a
               href={siteConfig.admissionFormUrl}
@@ -36,7 +37,7 @@ export default function ParamedicalCollegePage() {
               rel="noopener noreferrer"
               className="inline-block px-6 py-3 bg-[#0b6d41] text-white rounded-full font-bold text-sm hover:bg-[#08502f]"
             >
-              Apply for 2026-27
+              Enquire for 2027-28
             </a>
           </div>
         </section>
@@ -91,7 +92,7 @@ export default function ParamedicalCollegePage() {
             <p className="text-xs text-gray-500 mt-3">
               Every course is 3 years + 1 year internship. *Management-quota tuition a year, 2026-27; government-quota
               fees: As Per Government Norm. Seats: sanctioned intake on {AHS_LIST_SOURCE.title}, institution code 825.
-              Fees:{" "}<Link href="/fee-structure" className="underline">fee structure 2026-27</Link>.
+              Fees:{" "}<Link href="/fee-structure" className="underline">fee structure 2026-27</Link>. {NEXT_YEAR_FEE_NOTE}
             </p>
           </div>
         </section>
@@ -101,14 +102,14 @@ export default function ParamedicalCollegePage() {
             <h2 className="text-2xl font-black text-[#0b6d41] mb-3">Eligibility and admission</h2>
             <ul className="list-disc pl-6 text-gray-800 space-y-2">
               <li>Plus Two (10+2) or equivalent with English and Physics, Chemistry and Biology (or Botany and Zoology).</li>
-              <li>No minimum percentage under the Tamil Nadu 2026-27 allied prospectus, except Health Information Management: 50% (40% for BC, BCM, MBC, DNC, SC, SCA and ST); 17 years of age by 31 December 2026.</li>
+              <li>No minimum percentage under the Tamil Nadu 2026-27 allied prospectus, except Health Information Management: 50% (40% for BC, BCM, MBC, DNC, SC, SCA and ST); 17 years of age by 31 December of the admission year.</li>
               <li>
                 Government-quota seats are allotted through the Tamil Nadu Selection Committee (tnmedicalselection.org).
                 Management-quota seats: apply to the college directly.
               </li>
             </ul>
             <p className="mt-4">
-              <Link href="/admissions" className="text-[#0b6d41] font-semibold underline">Admission process 2026-27</Link>
+              <Link href="/admissions" className="text-[#0b6d41] font-semibold underline">Admission process 2027-28</Link>
             </p>
           </div>
         </section>

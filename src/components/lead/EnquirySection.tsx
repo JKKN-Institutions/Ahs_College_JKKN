@@ -16,7 +16,7 @@ type Props = {
 
 export default function EnquirySection({
   sourcePage,
-  heading = "Admissions 2026 — Talk to Our Admission Team",
+  heading = "Admissions 2027-28 — Talk to Our Admission Team",
   subheading = "Leave your details, then call or WhatsApp our admission team right away.",
   programmeId,
 }: Props) {

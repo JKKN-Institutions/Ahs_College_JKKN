@@ -5,7 +5,7 @@ import { NAMAKKAL_FAQS } from "./faqs";
 export const metadata = createPageMetadata({
   title: "Allied Health Science College Namakkal | JKKN AHS",
   description:
-    "JKKN AHS, Komarapalayam, Namakkal district: 9 UG allied health courses, 82 university-sanctioned seats, fees ₹60,000-₹1,70,000 a year. Admissions 2026-27.",
+    "JKKN AHS, Komarapalayam, Namakkal district: 9 UG allied health courses, 82 university-sanctioned seats, fees ₹60,000-₹1,70,000 a year. Admission 2027-28.",
   path: "/namakkal",
   keywords: [
     "allied health science college namakkal",
@@ -82,7 +82,7 @@ const howToSchema = {
   description: "Step-by-step admission process for BSc Allied Health Sciences at JKKN College of Allied Health Sciences, Namakkal district.",
   totalTime: "P14D",
   step: [
-    { "@type": "HowToStep", position: 1, name: "Check Eligibility", text: "Check that you have passed Class 12 with English and Physics, Chemistry and Biology (or Botany and Zoology) and will be 17 by 31 December 2026. Health Information Management needs 50% (40% for BC, BCM, MBC, DNC, SC, SCA and ST); the other courses set no minimum percentage." },
+    { "@type": "HowToStep", position: 1, name: "Check Eligibility", text: "Check that you have passed Class 12 with English and Physics, Chemistry and Biology (or Botany and Zoology) and will be 17 by 31 December of the admission year. Health Information Management needs 50% (40% for BC, BCM, MBC, DNC, SC, SCA and ST); the other courses set no minimum percentage." },
     { "@type": "HowToStep", position: 2, name: "Apply Online", text: "Visit https://www.jkkn.ai/apply/jkkn-admission-2026 and fill out the online application form with your personal and academic details." },
     { "@type": "HowToStep", position: 3, name: "Submit Documents", text: "Upload or submit 12th mark sheet, community certificate, Aadhaar card, passport-size photos, and transfer certificate." },
     { "@type": "HowToStep", position: 4, name: "Attend Counselling", text: "Attend the admission counselling session at JKKN campus or online. Select your preferred BSc programme from 9 available options." },

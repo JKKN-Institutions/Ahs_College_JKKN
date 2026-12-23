@@ -501,7 +501,7 @@ function CTASection() {
                             Ready to Start Your Healthcare Career?
                         </h2>
                         <p className="text-gray-600 text-sm sm:text-base mb-8 max-w-2xl mx-auto">
-                            Admissions for 2026-27 are now open.
+                            Admission enquiries for 2027-28 are open.
                         </p>
 
                         <div className="flex flex-col sm:flex-row gap-4 justify-center">

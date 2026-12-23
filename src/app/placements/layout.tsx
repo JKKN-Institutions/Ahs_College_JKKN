@@ -3,7 +3,7 @@ import { PLACEMENT_FAQS } from "@/lib/placement-faqs";
 
 export const metadata = createPageMetadata({
   title: "JKKN AHS Placements — Hospital Recruiters & Career Support | Tamil Nadu",
-  description: "JKKN AHS placement cell — partner hospitals, clinical training and career support across Allied Health Sciences. Admissions open 2026.",
+  description: "JKKN AHS placement cell — partner hospitals, clinical training and career support across Allied Health Sciences. Admission 2027-28.",
   path: "/placements",
   keywords: [
     "allied health sciences placement tamil nadu",

@@ -37,11 +37,11 @@ export const NAMAKKAL_FAQS = [
   },
   {
     q: "Is NEET required for allied health science courses at JKKN?",
-    a: "No. JKKN College of Allied Health Sciences admits B.Sc allied health students on Class 12 marks with Physics, Chemistry and Biology, without NEET. Under the Tamil Nadu 2026-27 prospectus there is no minimum percentage except for Health Information Management (50%, or 40% for BC, BCM, MBC, DNC, SC, SCA and ST), and applicants must be 17 by 31 December 2026. Government-quota seats go through the Tamil Nadu Selection Committee.",
+    a: "No. JKKN College of Allied Health Sciences admits B.Sc allied health students on Class 12 marks with Physics, Chemistry and Biology, without NEET. Under the Tamil Nadu 2026-27 prospectus there is no minimum percentage except for Health Information Management (50%, or 40% for BC, BCM, MBC, DNC, SC, SCA and ST), and applicants must be 17 by 31 December of the admission year. Government-quota seats go through the Tamil Nadu Selection Committee.",
   },
   {
     q: "How can I apply for admission at JKKN AHS?",
-    a: "You can apply online through the official website at https://ahs.jkkn.ac.in/ or visit the campus directly. Admissions for 2026-27 are currently open. Contact the admission office for guidance.",
+    a: "You can apply online through the official website at https://ahs.jkkn.ac.in/ or visit the campus directly. Enquiries for 2027-28 are open. Contact the admission office for guidance.",
   },
   {
     q: "What are the fees for BSc allied health science in Tamil Nadu?",
@@ -57,7 +57,7 @@ export const NAMAKKAL_FAQS = [
   },
   {
     q: "What are the eligibility requirements for allied health science courses?",
-    a: "Under the Tamil Nadu 2026-27 allied health prospectus, you need a Class 12 pass with English and Physics, Chemistry and Biology (or Botany and Zoology), and must be 17 by 31 December 2026; NEET is not required. For eight of JKKN's nine courses the prospectus sets no minimum percentage. Health Information Management needs 50% (40% for BC, BCM, MBC, DNC, SC, SCA and ST candidates) and also accepts Commerce or Arts; Anaesthesia and Operation Theatre Technology also accepts Mathematics.",
+    a: "Under the Tamil Nadu 2026-27 allied health prospectus, you need a Class 12 pass with English and Physics, Chemistry and Biology (or Botany and Zoology), and must be 17 by 31 December of the admission year; NEET is not required. For eight of JKKN's nine courses the prospectus sets no minimum percentage. Health Information Management needs 50% (40% for BC, BCM, MBC, DNC, SC, SCA and ST candidates) and also accepts Commerce or Arts; Anaesthesia and Operation Theatre Technology also accepts Mathematics.",
   },
   {
     q: "What is the advantage of JKKN AHS being in Namakkal district?",
