@@ -7,10 +7,10 @@ export default function CardiacTechnologyContent() {
         Behind every angioplasty, echocardiogram, and pacemaker implant stands a
         trained <strong>cardiac care technologist</strong>. If you're considering{" "}
         <Link href="/cardiac-technology">B.Sc Cardiac Care Technology</Link> at JKKN
-        College of Allied Health Sciences, here's what the career looks like in 2026.
+        College of Allied Health Sciences, here's what the career looks like in 2027.
       </p>
 
-      <h2 id="industry">Why Cardiac Care Matters in 2026</h2>
+      <h2 id="industry">Why Cardiac Care Matters in 2027</h2>
       <p>
         A cath lab without a trained cardiac care technologist is just an expensive
         room.
@@ -133,7 +133,7 @@ export default function CardiacTechnologyContent() {
       <p>
         Explore the full{" "}
         <Link href="/cardiac-technology">B.Sc Cardiac Care Technology learning framework</Link>{" "}
-        or jump to <Link href="/admissions/cardiac-technology">admissions for 2026-27</Link>{" "}
+        or jump to <Link href="/admissions/cardiac-technology">admissions for 2027-28</Link>{" "}
         with eligibility, fee structure, and seat availability.
       </p>
     </>

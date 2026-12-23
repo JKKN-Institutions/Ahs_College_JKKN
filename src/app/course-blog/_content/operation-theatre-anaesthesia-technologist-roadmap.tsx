@@ -8,7 +8,7 @@ export default function OperationTheatreContent() {
         <Link href="/operation-theatre-anaesthesia">
           Bachelor of Anaesthesia and Operation Theatre Technology (B.AOTT)
         </Link>{" "}
-        at JKKN. Here is the honest 2026 career roadmap — including day-in-the-life
+        at JKKN. Here is the honest 2027 career roadmap — including day-in-the-life
         realities.
       </p>
 
@@ -154,7 +154,7 @@ export default function OperationTheatreContent() {
         </Link>{" "}
         program details or visit{" "}
         <Link href="/admissions/operation-theatre-anaesthesia">
-          admissions for 2026-27
+          admissions for 2027-28
         </Link>
         .
       </p>

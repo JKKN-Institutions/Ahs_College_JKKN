@@ -8,10 +8,10 @@ export default function CriticalCareContent() {
         care technologist whose technical decisions help save lives. If you're
         considering{" "}
         <Link href="/critical-care-technology">B.Sc Critical Care Technology</Link> at
-        JKKN, here's what the career looks like in 2026.
+        JKKN, here's what the career looks like in 2027.
       </p>
 
-      <h2 id="industry">Critical Care in 2026</h2>
+      <h2 id="industry">Critical Care in 2027</h2>
       <p>
         Critical care covers <strong>cardiac, neuro, transplant, and trauma ICUs</strong>.
       </p>
@@ -150,7 +150,7 @@ export default function CriticalCareContent() {
           B.Sc Critical Care Technology learning framework
         </Link>{" "}
         or visit{" "}
-        <Link href="/admissions/critical-care-technology">admissions for 2026-27</Link>.
+        <Link href="/admissions/critical-care-technology">admissions for 2027-28</Link>.
       </p>
     </>
   );

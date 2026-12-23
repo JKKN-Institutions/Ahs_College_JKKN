@@ -9,7 +9,7 @@ export default function MedicalRecordContent() {
         <strong>medical coders</strong> and <strong>HIM (Health Information
         Management) executives</strong>. If you're considering{" "}
         <Link href="/medical-record-science">Bachelor of Science in Health Information Management (B.Sc. HIM)</Link> at
-        JKKN, here's the unspoken truth about this career in 2026.
+        JKKN, here's the unspoken truth about this career in 2027.
       </p>
 
       <h2 id="industry">HIM Digitization &amp; Medical Coding</h2>
@@ -144,7 +144,7 @@ export default function MedicalRecordContent() {
         See the full{" "}
         <Link href="/medical-record-science">Bachelor of Science in Health Information Management (B.Sc. HIM) learning framework</Link>{" "}
         or visit{" "}
-        <Link href="/admissions/medical-record-science">admissions for 2026-27</Link>{" "}
+        <Link href="/admissions/medical-record-science">admissions for 2027-28</Link>{" "}
         for eligibility, fee structure, and seat availability.
       </p>
     </>

@@ -1,5 +1,6 @@
 import { cache } from 'react';
 import { MYJKKN_URL } from './config';
+import { withAdmissionYear } from '@/lib/blog/admission-year';
 
 /**
  * Blog posts read from MyJKKN (Website Blog) instead of this site's own
@@ -81,7 +82,7 @@ export interface SiteComment {
 
 function toSitePost(p: ApiPost): SitePost {
   const when = p.published_at ?? p.updated_at;
-  return {
+  return withAdmissionYear({
     id: p.id,
     title: p.title,
     slug: p.slug,
@@ -98,7 +99,7 @@ function toSitePost(p: ApiPost): SitePost {
     sections: null,
     allow_comments: p.allow_comments,
     seo: p.seo,
-  };
+  });
 }
 
 const cached = { next: { revalidate: REVALIDATE_SECONDS, tags: [BLOG_TAG] } };

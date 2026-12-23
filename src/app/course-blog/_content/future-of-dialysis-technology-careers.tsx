@@ -6,10 +6,10 @@ export default function DialysisTechnologyContent() {
       <p>
         If you're thinking about{" "}
         <Link href="/dialysis-technology">B.Sc Renal Dialysis Therapy Technology</Link>, here's
-        the career picture for 2026.
+        the career picture for 2027.
       </p>
 
-      <h2 id="industry">Dialysis in 2026</h2>
+      <h2 id="industry">Dialysis in 2027</h2>
       <p>
         Diabetes and hypertension are drivers of chronic kidney disease (CKD).
       </p>
@@ -134,7 +134,7 @@ export default function DialysisTechnologyContent() {
         Read the full{" "}
         <Link href="/dialysis-technology">B.Sc Renal Dialysis Therapy Technology learning framework</Link>{" "}
         or visit{" "}
-        <Link href="/admissions/dialysis-technology">admissions for 2026-27</Link>{" "}
+        <Link href="/admissions/dialysis-technology">admissions for 2027-28</Link>{" "}
         for eligibility, fees, and the application process.
       </p>
     </>

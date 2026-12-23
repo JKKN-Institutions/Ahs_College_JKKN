@@ -171,7 +171,7 @@ export default function CourseBlogLayout({ post, children }: Props) {
             <p className="text-white/90 mb-6 leading-relaxed max-w-2xl">
               JKKN College of Allied Health Sciences offers state-of-the-art learning labs,
               clinical training in partner hospitals, and placement support.
-              Admissions for 2026-27 are now open.
+              Admission enquiries for 2027-28 are open.
             </p>
             <div className="flex flex-wrap gap-3">
               <a
@@ -267,7 +267,7 @@ export default function CourseBlogLayout({ post, children }: Props) {
               Apply for {post.courseName}
             </h3>
             <p className="text-sm text-white/85 mb-4">
-              Admissions for 2026-27 are open. Limited Government + Management quota seats.
+              Enquiries for 2027-28 are open. Limited Government + Management quota seats.
             </p>
             <a
               href={siteConfig.admissionFormUrl}
@@ -304,7 +304,7 @@ export default function CourseBlogLayout({ post, children }: Props) {
                   href={admissionPath}
                   className="text-gray-700 hover:text-[#0b6d41] flex items-center gap-1.5"
                 >
-                  → Admissions 2026-27
+                  → Admissions 2027-28
                 </Link>
               </li>
               <li>

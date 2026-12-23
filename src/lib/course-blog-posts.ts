@@ -36,8 +36,8 @@ export type CourseBlogPost = {
 export const courseBlogPosts: CourseBlogPost[] = [
   {
     slug: "scope-of-cardiac-technology-in-india",
-    title: "Scope of Cardiac Care Technology in India: Career, Pay & Future (2026)",
-    metaTitle: "Cardiac Care Technology in India 2026: Scope & Careers",
+    title: "Scope of Cardiac Care Technology in India: Career, Pay & Future (2027)",
+    metaTitle: "Cardiac Care Technology in India 2027: Scope & Careers",
     metaDescription:
       "Where a B.Sc Cardiac Care Technology degree leads — cath-lab and hospital roles, the skills employers ask for, and how to enter the field.",
     excerpt:
@@ -60,7 +60,7 @@ export const courseBlogPosts: CourseBlogPost[] = [
       "cardiac technologist scope",
     ],
     tableOfContents: [
-      { id: "industry", label: "Why Cardiac Care Matters in 2026" },
+      { id: "industry", label: "Why Cardiac Care Matters in 2027" },
       { id: "day-in-life", label: "Day in the Life of a Cardiac Technologist" },
       { id: "career-paths", label: "Career Paths & Specializations" },
       { id: "salary", label: "How Pay Works in India" },
@@ -97,8 +97,8 @@ export const courseBlogPosts: CourseBlogPost[] = [
   },
   {
     slug: "future-of-dialysis-technology-careers",
-    title: "Future of Dialysis Therapy Technology in India: Why 2026 Is the Best Time to Start",
-    metaTitle: "Future of Dialysis Therapy Technology in India 2026 — Career, Pay & Scope",
+    title: "Future of Dialysis Therapy Technology in India: Why 2027 Is the Best Time to Start",
+    metaTitle: "Future of Dialysis Therapy Technology in India 2027 — Career, Pay & Scope",
     metaDescription:
       "Dialysis technologist careers in India: what the work involves, career paths, how pay works, the skills and certifications that matter, and jobs abroad.",
     excerpt:
@@ -120,7 +120,7 @@ export const courseBlogPosts: CourseBlogPost[] = [
       "dialysis technician scope",
     ],
     tableOfContents: [
-      { id: "industry", label: "Dialysis in 2026" },
+      { id: "industry", label: "Dialysis in 2027" },
       { id: "day-in-life", label: "Day in the Life of a Dialysis Technologist" },
       { id: "career-paths", label: "Career Paths & Specializations" },
       { id: "salary", label: "How Pay Works in India" },
@@ -154,8 +154,8 @@ export const courseBlogPosts: CourseBlogPost[] = [
   },
   {
     slug: "radiology-imaging-technology-career-guide",
-    title: "Medical Radiology and Imaging Technology Career Guide India 2026 — Pay, Scope & Future",
-    metaTitle: "Medical Radiology and Imaging Technology Careers in India 2026",
+    title: "Medical Radiology and Imaging Technology Career Guide India 2027 — Pay, Scope & Future",
+    metaTitle: "Medical Radiology and Imaging Technology Careers in India 2027",
     metaDescription:
       "Where a Bachelor of Medical Radiology and Imaging Technology (B.MRIT) leads — MRI, CT and PET roles, the skills hospitals hire for, and routes abroad.",
     excerpt:
@@ -177,7 +177,7 @@ export const courseBlogPosts: CourseBlogPost[] = [
       "AI in radiology career impact",
     ],
     tableOfContents: [
-      { id: "industry", label: "Radiology in 2026" },
+      { id: "industry", label: "Radiology in 2027" },
       { id: "day-in-life", label: "Day in the Life of a Radiology Technologist" },
       { id: "career-paths", label: "Career Paths & Specializations" },
       { id: "salary", label: "How Pay Works in India" },
@@ -211,8 +211,8 @@ export const courseBlogPosts: CourseBlogPost[] = [
   },
   {
     slug: "operation-theatre-anaesthesia-technologist-roadmap",
-    title: "Anaesthesia and Operation Theatre Technologist Career Roadmap India 2026",
-    metaTitle: "Anaesthesia & OT Technologist Career Roadmap India 2026 — Pay & Scope",
+    title: "Anaesthesia and Operation Theatre Technologist Career Roadmap India 2027",
+    metaTitle: "Anaesthesia & OT Technologist Career Roadmap India 2027 — Pay & Scope",
     metaDescription:
       "Complete career roadmap for B.AOTT (Anaesthesia & OT Technology) in India: how pay works, day-in-life, specializations, and global opportunities.",
     excerpt:
@@ -268,8 +268,8 @@ export const courseBlogPosts: CourseBlogPost[] = [
   },
   {
     slug: "respiratory-therapy-scope-and-salary-india",
-    title: "Respiratory Technology Scope, Pay & Future in India (2026 Complete Guide)",
-    metaTitle: "Respiratory Technology Scope & Pay India 2026 — Career, Jobs, Future",
+    title: "Respiratory Technology Scope, Pay & Future in India (2027 Complete Guide)",
+    metaTitle: "Respiratory Technology Scope & Pay India 2027 — Career, Jobs, Future",
     metaDescription:
       "B.RT (Respiratory Technology) career guide: scope, pay, specializations and US/Canada licensure paths for respiratory therapists trained in India.",
     excerpt:
@@ -325,8 +325,8 @@ export const courseBlogPosts: CourseBlogPost[] = [
   },
   {
     slug: "physician-assistant-career-india",
-    title: "Physician Associate Career in India 2026 — Scope, Pay & Opportunities",
-    metaTitle: "Physician Associate Career India 2026 — Pay, Scope, Jobs Guide",
+    title: "Physician Associate Career in India 2027 — Scope, Pay & Opportunities",
+    metaTitle: "Physician Associate Career India 2027 — Pay, Scope, Jobs Guide",
     metaDescription:
       "Is B.PA (Physician Associates) a good career in India? Explore the scope, how pay works, a day in the life, and how PA compares to nursing and MBBS.",
     excerpt:
@@ -382,8 +382,8 @@ export const courseBlogPosts: CourseBlogPost[] = [
   },
   {
     slug: "critical-care-technology-future-india",
-    title: "Future of Critical Care Technology in India: Career, Pay & Scope (2026)",
-    metaTitle: "Critical Care Technology Career India 2026 — ICU Tech Pay, Scope & Future",
+    title: "Future of Critical Care Technology in India: Career, Pay & Scope (2027)",
+    metaTitle: "Critical Care Technology Career India 2027 — ICU Tech Pay, Scope & Future",
     metaDescription:
       "What a critical care technologist does in the ICU: career paths, how pay works, specializations and certifications for B.Sc Critical Care Technology.",
     excerpt:
@@ -405,7 +405,7 @@ export const courseBlogPosts: CourseBlogPost[] = [
       "ICU tech scope India",
     ],
     tableOfContents: [
-      { id: "industry", label: "Critical Care in 2026" },
+      { id: "industry", label: "Critical Care in 2027" },
       { id: "day-in-life", label: "Day in the Life of a Critical Care Technologist" },
       { id: "career-paths", label: "Career Paths & Specializations" },
       { id: "salary", label: "How Pay Works in India" },
@@ -439,8 +439,8 @@ export const courseBlogPosts: CourseBlogPost[] = [
   },
   {
     slug: "medical-record-science-career-india",
-    title: "Health Information Management Career in India 2026 — HIM, Coding & Remote Work",
-    metaTitle: "Health Information Management Career India 2026 — Pay & Jobs",
+    title: "Health Information Management Career in India 2027 — HIM, Coding & Remote Work",
+    metaTitle: "Health Information Management Career India 2027 — Pay & Jobs",
     metaDescription:
       "Health Information Management (formerly medical record science): ICD-10 coding and remote US coding careers. Scope, pay, certifications, global jobs.",
     excerpt:
@@ -497,8 +497,8 @@ export const courseBlogPosts: CourseBlogPost[] = [
   },
   {
     slug: "accident-emergency-care-technician-guide",
-    title: "Emergency Medical Technologist (Paramedic) Career Guide India 2026",
-    metaTitle: "Emergency Medical Technologist Career India 2026 — Pay & Jobs",
+    title: "Emergency Medical Technologist (Paramedic) Career Guide India 2027",
+    metaTitle: "Emergency Medical Technologist Career India 2027 — Pay & Jobs",
     metaDescription:
       "Emergency Medical Technologist (Paramedic) career guide: scope, pay, EMT certifications and jobs in India's trauma care and ambulance services and abroad.",
     excerpt:

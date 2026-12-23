@@ -9,7 +9,7 @@ export default function PhysicianAssistantContent() {
         procedures, and counsel patients. If
         you're weighing{" "}
         <Link href="/physician-assistant">Bachelor of Physician Associates (B.PA)</Link> at JKKN, this
-        is the honest 2026 picture.
+        is the honest 2027 picture.
       </p>
 
       <h2 id="industry">The PA Role in India</h2>
@@ -164,7 +164,7 @@ export default function PhysicianAssistantContent() {
         Read the full{" "}
         <Link href="/physician-assistant">Bachelor of Physician Associates (B.PA) learning framework</Link> or
         visit{" "}
-        <Link href="/admissions/physician-assistant">admissions for 2026-27</Link>{" "}
+        <Link href="/admissions/physician-assistant">admissions for 2027-28</Link>{" "}
         for eligibility, fee structure, and seat availability.
       </p>
     </>

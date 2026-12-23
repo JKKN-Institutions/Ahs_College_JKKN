@@ -183,7 +183,7 @@ export default function EmergencyCareContent() {
           Bachelor of Emergency Medical Technologist (Paramedic) learning framework
         </Link>{" "}
         or visit{" "}
-        <Link href="/admissions/accident-emergency-care">admissions for 2026-27</Link>.
+        <Link href="/admissions/accident-emergency-care">admissions for 2027-28</Link>.
       </p>
     </>
   );

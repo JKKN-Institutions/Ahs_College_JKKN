@@ -143,7 +143,7 @@ export default function RespiratoryTherapyContent() {
         See the full{" "}
         <Link href="/respiratory-therapy">Bachelor of Respiratory Technology (B.RT) learning framework</Link>{" "}
         or visit{" "}
-        <Link href="/admissions/respiratory-therapy">admissions for 2026-27</Link>.
+        <Link href="/admissions/respiratory-therapy">admissions for 2027-28</Link>.
       </p>
     </>
   );

@@ -10,7 +10,7 @@ export default function RadiologyContent() {
         at JKKN, here is what your career actually looks like.
       </p>
 
-      <h2 id="industry">Radiology in 2026</h2>
+      <h2 id="industry">Radiology in 2027</h2>
       <p>
         <strong>AI integration:</strong> AI flags findings — humans still run the scan.
       </p>
@@ -150,7 +150,7 @@ export default function RadiologyContent() {
           Bachelor of Medical Radiology and Imaging Technology (B.MRIT) learning framework
         </Link>{" "}
         or visit{" "}
-        <Link href="/admissions/radiology-imaging-technology">admissions for 2026-27</Link>{" "}
+        <Link href="/admissions/radiology-imaging-technology">admissions for 2027-28</Link>{" "}
         for eligibility, fee structure, and seat availability.
       </p>
     </>

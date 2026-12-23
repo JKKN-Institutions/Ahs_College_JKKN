@@ -99,7 +99,7 @@ export default function CourseBlogIndexPage() {
               Ready to pick your course?
             </h2>
             <p className="text-gray-700 max-w-2xl mx-auto mb-6">
-              Admissions for 2026-27 are now open across all 9 allied health science
+              Admission enquiries for 2027-28 are open across all 9 allied health science
               programs. Speak with our counselors for personalized course guidance.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
