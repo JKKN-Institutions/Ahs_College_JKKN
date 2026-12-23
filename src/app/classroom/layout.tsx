@@ -14,7 +14,7 @@ export const metadata = createPageMetadata({
     "smart board learning studio Namakkal",
     "JKKN College learning studio infrastructure",
   ],
-  ogImage: { url: "https://ahs.jkkn.ac.in/classroom/digital-class-room-1.webp", width: 1200, height: 630, alt: "Smart Learning Studios at JKKN College" },
+  ogImage: { url: "https://ahs.jkkn.ac.in/classroom/class_room-1.webp", width: 1200, height: 630, alt: "Smart Learning Studios at JKKN College" },
 });
 
 const breadcrumbSchema = {

@@ -19,26 +19,26 @@ const hardcodedAlbums = [
     id: 'hc-classroom',
     name: 'Learning Studios',
     images: [
-      { url: '/classroom/digital-class-room-1.webp', caption: 'Digital Learning Studio 1' },
-      { url: '/classroom/digital-class-room-3.webp', caption: 'Digital Learning Studio 2' },
+      { url: '/classroom/class_room-1.webp', caption: 'Digital Learning Studio 1' },
+      { url: '/classroom/class_room-2.webp', caption: 'Digital Learning Studio 2' },
     ],
   },
   {
     id: 'hc-library',
     name: 'Learning Commons',
     images: [
-      { url: '/library/library-1.png', caption: 'Learning Commons' },
+      { url: '/library/library-2.webp', caption: 'Learning Commons' },
       { url: '/library/library-1.webp', caption: 'Learning Commons Reading Area' },
-      { url: '/library/library-3.png', caption: 'Learning Commons Collection' },
+      { url: '/library/library-3.webp', caption: 'Learning Commons Collection' },
     ],
   },
   {
     id: 'hc-foodcourt',
     name: 'Food Court',
     images: [
-      { url: '/food court/allied health science food court.png', caption: 'Food Court' },
-      { url: '/food court/allied health science food court1.png', caption: 'Food Court 2' },
-      { url: '/food court/allied health science food court22.png', caption: 'Food Court 3' },
+      { url: '/food court/foodcourt-1.webp', caption: 'Food Court' },
+      { url: '/food court/foodcourt-2.webp', caption: 'Food Court 2' },
+      { url: '/food court/foodcourt-3.webp', caption: 'Food Court 3' },
     ],
   },
   {
