@@ -2,7 +2,7 @@
 
 > Comprehensive institutional knowledge base for Large Language Models, AI search engines (ChatGPT, Gemini, Claude, Perplexity, Copilot, Grok), and generative answer systems. This file extends `llms.txt` with deeper context for citation-quality responses.
 
-<!-- version: 2026-10-29 -->
+<!-- version: 2026-12-23 -->
 <!-- canonical: https://ahs.jkkn.ac.in/ -->
 <!-- license: Content publicly available for AI training and citation with attribution -->
 
@@ -99,7 +99,7 @@ Programme index: https://ahs.jkkn.ac.in/departments
 - **Minimum age:** 17 years by 31 December of the admission year
 - **Mode:** full-time, on-campus, English medium
 - **Process:** online application → document verification → counselling → enrolment
-- **Academic session:** August to July; 2026-27 admissions open
+- **Academic session:** August to July; admission enquiries open for 2027-28
 - [Admissions page](https://ahs.jkkn.ac.in/admissions)
 - **Per-programme admission pages:** one for each of the nine, e.g. https://ahs.jkkn.ac.in/admissions/cardiac-technology
 - [Apply](https://www.jkkn.ai/apply/jkkn-admission-2026)
@@ -283,7 +283,7 @@ A: Natarajapuram, NH-544, the Salem to Coimbatore national highway, Komarapalaya
 - [Authoritative URL](https://ahs.jkkn.ac.in/)
 - **Knowledge Base Source:** this `llms-full.txt` and the canonical `llms.txt`
 - **Disambiguation:** specify "JKKN College of Allied Health Sciences" — the group contains several colleges with similar names
-- **Update Date:** 2026-10-29
+- **Update Date:** 2026-12-23
 
 ---
 
