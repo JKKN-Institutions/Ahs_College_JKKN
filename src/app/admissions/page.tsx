@@ -27,7 +27,7 @@ const breadcrumbSchema = {
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "JKKN Institutions", "item": "https://jkkn.ac.in/" },
     { "@type": "ListItem", "position": 2, "name": "Allied Health Sciences", "item": "https://ahs.jkkn.ac.in/" },
-    { "@type": "ListItem", "position": 3, "name": "Admission 2026-27", "item": "https://ahs.jkkn.ac.in/admissions" }
+    { "@type": "ListItem", "position": 3, "name": "Admission 2027-28", "item": "https://ahs.jkkn.ac.in/admissions" }
   ]
 };
 
@@ -35,7 +35,7 @@ const howToSchema = {
   "@context": "https://schema.org",
   "@type": "HowTo",
   "name": "How to Apply for BSc Allied Health Sciences at JKKN College Tamil Nadu",
-  "description": "Step-by-step guide to apply for BSc Allied Health Sciences admission 2026-27 at JKKN College, Komarapalayam, Tamil Nadu.",
+  "description": "Step-by-step guide to apply for BSc Allied Health Sciences admission 2027-28 at JKKN College, Komarapalayam, Tamil Nadu.",
   "totalTime": "PT30M",
   "estimatedCost": {
     "@type": "MonetaryAmount",
@@ -91,7 +91,7 @@ const howToSchema = {
 const ADMISSION_FAQS: { q: string; a: React.ReactNode }[] = [
         {
             q: "What are the eligibility criteria for BSc Allied Health Sciences at JKKN?",
-            a: "Candidates must have completed +2 with English and Physics, Chemistry and Biology (or Botany and Zoology). Under the Tamil Nadu 2026-27 allied prospectus there is no minimum percentage except for Health Information Management: 50% for OC and 40% for BC, BCM, MBC, DNC, SC, SCA and ST. Anaesthesia and Operation Theatre Technology also accepts Mathematics, and Health Information Management also accepts Commerce or Arts. Age should be 17 years or above as on 31st December 2026."
+            a: "Candidates must have completed +2 with English and Physics, Chemistry and Biology (or Botany and Zoology). Under the Tamil Nadu 2026-27 allied prospectus there is no minimum percentage except for Health Information Management: 50% for OC and 40% for BC, BCM, MBC, DNC, SC, SCA and ST. Anaesthesia and Operation Theatre Technology also accepts Mathematics, and Health Information Management also accepts Commerce or Arts. Age should be 17 years or above as on 31st December of the admission year."
         },
         {
             q: "Is NEET required for Allied Health Sciences admission?",
@@ -130,7 +130,7 @@ const ADMISSION_FAQS: { q: string; a: React.ReactNode }[] = [
             a: "Yes, NRI candidates are eligible for BSc Allied Health Sciences programs. They need to have completed equivalent qualification with PCB subjects. Additional documents like passport copy and NRI certificate may be required."
         },
         {
-            q: "How do I apply for JKKN AHS admission 2026-27?",
+            q: "How do I apply for JKKN AHS admission 2027-28?",
             a: "You can apply online at https://www.jkkn.ai/apply/jkkn-admission-2026 or visit the campus at Komarapalayam, Namakkal, Tamil Nadu 638183. For admission enquiries, call 93458 55001 or email ahsincharge@jkkn.ac.in."
         },
     ];
@@ -150,7 +150,7 @@ const faqSchema = {
 const speakableSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "Allied Health Sciences Admission 2026-27 | JKKN, Tamil Nadu",
+  "name": "Allied Health Sciences Admission 2027-28 | JKKN, Tamil Nadu",
   "url": "https://ahs.jkkn.ac.in/admissions",
   "speakable": {
     "@type": "SpeakableSpecification",
@@ -172,7 +172,7 @@ export default function AdmissionPage() {
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <Breadcrumb items={[
                         { label: 'Home', href: '/' },
-                        { label: 'Admission 2026-27' }
+                        { label: 'Admission 2027-28' }
                     ]} />
                 </div>
                 <HeroSection />
@@ -203,7 +203,7 @@ function HeroSection() {
             <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-5"></div>
             <div className="max-w-7xl mx-auto px-4 relative z-10 text-center">
                 <span className="inline-block text-[#ffde59] font-bold tracking-widest uppercase text-xs mb-4 px-4 py-1.5 bg-white/10 rounded-full">
-                    Admission Open 2026-27
+                    Admission 2027-28
                 </span>
                 <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black mb-6 leading-tight">
                     Shape Your Future in<br />
@@ -408,7 +408,7 @@ function EligibilitySection() {
                         </h3>
                         <ul className="space-y-4">
                             {[
-                                "Age: 17 years or above as on 31st December 2026",
+                                "Age: 17 years or above as on 31st December of the admission year",
                                 "NEET score is NOT mandatory — merit-based admission",
                                 "NRI and international candidates are eligible",
                                 "Medical fitness certificate from registered practitioner"
@@ -571,19 +571,22 @@ function DocumentsSection() {
 
 // 7. Important Dates Section
 function ImportantDatesSection() {
+    // 2026-12-23: was four "To Be Announced" rows (one an "Early Bird Deadline" the college never set) and "Classes
+    // Commence August 2026". The dates are the Tamil Nadu Selection Committee's own: window from the 2026-27
+    // prospectus and its extension notice, allotment dates from the notice titles on tnmedicalselection.net.
     const dates = [
-        { event: "Application Opens", date: "[UPDATE]", status: "upcoming" },
-        { event: "Early Bird Deadline", date: "[UPDATE]", status: "upcoming" },
-        { event: "Last Date to Apply", date: "[UPDATE]", status: "upcoming" },
-        { event: "Counseling Begins", date: "[UPDATE]", status: "upcoming" },
-        { event: "Classes Commence", date: "August 2026", status: "upcoming" },
+        { event: "2027-28 government-quota counselling", date: "Not announced yet (checked 23 Dec 2026)" },
+        { event: "2026-27 online application", date: "21 June to 12 July 2026" },
+        { event: "2026-27 seat allotment lists", date: "3 and 21 September, 27 and 29 October 2026; stray list 11 November" },
+        { event: "Classes for 2027-28", date: "As per your allotment order or JKKN admission letter" },
+        { event: "Management-quota admission at JKKN", date: "Enquiries open for 2027-28" },
     ];
 
     return (
         <section className="py-16 md:py-20 bg-white">
             <div className="max-w-4xl mx-auto px-4">
                 <div className="text-center mb-12">
-                    <span className="text-[#0b6d41] font-bold tracking-widest uppercase text-xs mb-2 p-1 bg-[#0b6d41]/10 w-fit rounded inline-block">Academic Year 2026-27</span>
+                    <span className="text-[#0b6d41] font-bold tracking-widest uppercase text-xs mb-2 p-1 bg-[#0b6d41]/10 w-fit rounded inline-block">Admission 2027-28</span>
                     <h2 className="text-3xl md:text-4xl font-black text-[#0b6d41] mt-2">Important Dates</h2>
                 </div>
 
@@ -593,22 +596,22 @@ function ImportantDatesSection() {
                     <div>
                         <p className="text-sm font-bold text-[#b8860b]">Dates subject to change</p>
                         <p className="text-xs text-[#b8860b]/80 mt-1">
-                            Contact the admission office at <a href={`tel:${siteConfig.phone}`} className="underline font-bold">{siteConfig.phone}</a> for the latest schedule.
+                            Contact the admission office at <a href={`tel:${siteConfig.phone}`} className="underline font-bold">{siteConfig.phone}</a> for the latest schedule. Official dates: tnmedicalselection.net.
                         </p>
                     </div>
                 </div>
 
                 <div className="space-y-4">
                     {dates.map((item, i) => (
-                        <div key={i} className="bg-[#fbfbee] rounded-xl p-5 flex items-center justify-between border border-gray-100">
+                        <div key={i} className="bg-[#fbfbee] rounded-xl p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4 border border-gray-100">
                             <div className="flex items-center gap-4">
-                                <div className="w-10 h-10 bg-[#0b6d41] rounded-full flex items-center justify-center text-white font-bold text-sm">
+                                <div className="w-10 h-10 shrink-0 bg-[#0b6d41] rounded-full flex items-center justify-center text-white font-bold text-sm">
                                     {i + 1}
                                 </div>
                                 <span className="font-semibold text-gray-900 text-sm">{item.event}</span>
                             </div>
-                            <span className={`text-sm font-bold ${item.date === '[UPDATE]' ? 'text-[#b8860b] bg-[#ffde59]/20 px-3 py-1 rounded-full' : 'text-[#0b6d41]'}`}>
-                                {item.date === '[UPDATE]' ? 'To Be Announced' : item.date}
+                            <span className="text-sm font-bold text-[#0b6d41] sm:text-right">
+                                {item.date}
                             </span>
                         </div>
                     ))}
@@ -772,7 +775,7 @@ function CTASection() {
                     Ready to Begin Your Healthcare Career?
                 </h2>
                 <p className="text-white/80 mb-8 max-w-2xl mx-auto text-sm sm:text-base">
-                    Join 9 UG Allied Health Sciences programs at JKKN College. Applications open for 2026-27 batch.
+                    Join 9 UG Allied Health Sciences programs at JKKN College. Enquiries are open for the 2027-28 batch.
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">

@@ -73,7 +73,7 @@ export const admissionCourses: AdmissionCourse[] = [
         eligibility: [
             "+2 with Physics, Chemistry, Biology (or Botany and Zoology)",
             "No minimum percentage (TN allied prospectus 2026-27)",
-            "Age 17+ as on 31 Dec 2026",
+            "Age 17+ as on 31 December of the admission year",
             "English as compulsory subject in +2",
             "Medical fitness certificate from registered practitioner",
             // 2026-12-01 (GL6-398): merit rule from the TN allied prospectus 2026-27 (G.O. (D) No.710).
@@ -92,11 +92,11 @@ export const admissionCourses: AdmissionCourse[] = [
         bestFor: "Learners who want interventional cardiology work and the option of a career abroad.",
         internship: "1 year internship at partner hospitals — rotations across Cardiology OPD, CTVS, ICCU, Cath Lab, and Echo Lab.",
         iconKey: "heart-pulse",
-        seoTitle: "BSc Cardiac Technology Admission 2026-27 in Tamil Nadu | JKKN College",
-        seoDescription: "Apply for BSc Cardiac Technology admission 2026-27 at JKKN College, Tamil Nadu. ₹1.7L/yr MQ, 7 seats, 4-yr course, placement support. No NEET required.",
+        seoTitle: "BSc Cardiac Technology Admission 2027-28 in Tamil Nadu | JKKN College",
+        seoDescription: "Apply for BSc Cardiac Technology admission 2027-28 at JKKN College, Tamil Nadu. ₹1.7L/yr MQ, 7 seats, 4-yr course, placement support. No NEET required.",
         seoKeywords: [
             "bsc cardiac technology admission tamilnadu",
-            "bsc cardiac technology admission 2026",
+            "bsc cardiac technology admission 2027",
             "bsc cardiac care technology admission",
             "cardiac technology course fees tamilnadu",
             "cardiac technology college tamilnadu admission",
@@ -153,10 +153,10 @@ export const admissionCourses: AdmissionCourse[] = [
         ],
         faqs: [
             { q: "What does a BSc Cardiac Technologist do after graduation?", a: "A BSc Cardiac Technologist performs and assists in non-invasive and invasive cardiac diagnostic procedures including ECG, Echocardiography (TTE/TEE/Stress Echo), TMT, Holter monitoring, and Cath Lab procedures like angiograms, angioplasties, pacemaker implantation, and electrophysiology studies. They work directly with cardiologists in OPD, ICCU, CTVS, and Cath Labs." },
-            { q: "Is BSc Cardiac Technology a good career in 2026?", a: "Yes. With cardiovascular disease being the leading cause of mortality worldwide, hospitals need trained cardiac technologists." },
+            { q: "Is BSc Cardiac Technology a good career in 2027?", a: "Yes. With cardiovascular disease being the leading cause of mortality worldwide, hospitals need trained cardiac technologists." },
             { q: "What is the fee for BSc Cardiac Technology at JKKN?", a: "Management Quota (MQ) fee is ₹1,70,000 per year. Total course fee (4 years, MQ) is ₹6,80,000. Government Quota (GQ) fee is As Per Government Norm. The MQ fee includes uniform and hospital training; hostel and bus are separate. Installment payments, education loan assistance, and merit-based scholarships are available." },
             { q: "How many seats are available for BSc Cardiac Technology at JKKN?", a: "JKKN College of Allied Health Sciences offers 7 sanctioned seats for BSc Cardiac Technology. Government Quota candidates are allotted from this same sanctioned intake through Tamil Nadu Government counselling — they are not additional seats." },
-            { q: "Do I need to pass NEET for BSc Cardiac Technology admission?", a: "No — NEET is NOT required for BSc Cardiac Technology admission at JKKN College. Admission is purely merit-based using +2 marks. Eligibility: +2 with PCB and English, no minimum percentage under the TN allied prospectus 2026-27, age 17+ as on 31 Dec 2026." },
+            { q: "Do I need to pass NEET for BSc Cardiac Technology admission?", a: "No — NEET is NOT required for BSc Cardiac Technology admission at JKKN College. Admission is purely merit-based using +2 marks. Eligibility: +2 with PCB and English, no minimum percentage under the TN allied prospectus 2026-27, age 17+ as on 31 December of the admission year." },
             { q: "Can BSc Cardiac Technology graduates work abroad?", a: "Yes — BSc Cardiac Technology has excellent international scope. Cardiac technologists work in the UK (NHS), the UAE, Saudi Arabia and Singapore after meeting each country's registration rules. Licensing (HAAD/DHA/MOH for Gulf, NHS registration for UK) may be required." },
             // 2026-12-01 (GL6-398): Selection Committee 2026-27 seat list (29-08-2026) + prospectus G.O. (D) No.710.
             { q: "Which government colleges offer B.Sc Cardiac Technology in Tamil Nadu?", a: "13 government medical colleges with 182 seats are on the Selection Committee's 2026-27 seat list: three in Chennai (Madras, Stanley and Kilpauk Medical Colleges) and one each in Chengalpattu, Coimbatore, Thiruvannamalai, Villupuram, Tiruchirappalli, Madurai, Salem, Thanjavur, Thiruvarur and Tirunelveli. Seats are allotted by the Tamil Nadu Selection Committee on Class 12 marks, and the fee is As Per Government Norm. Our B.Sc Cardiac Technology course page has the full table with seats." },
@@ -181,7 +181,7 @@ export const admissionCourses: AdmissionCourse[] = [
         eligibility: [
             "+2 with Physics, Chemistry, Biology (or Botany and Zoology)",
             "No minimum percentage (TN allied prospectus 2026-27)",
-            "Age 17+ as on 31 Dec 2026",
+            "Age 17+ as on 31 December of the admission year",
             "English as compulsory subject in +2",
             "Medical fitness certificate from registered practitioner"
         ],
@@ -194,11 +194,11 @@ export const admissionCourses: AdmissionCourse[] = [
         bestFor: "Learners wanting a stable, recession-proof healthcare career with strong demand in Tier-2/3 cities and Gulf countries.",
         internship: "1 year clinical internship in Nephrology, Dialysis Units, ICU-CRRT and renal centres at partner hospitals.",
         iconKey: "activity",
-        seoTitle: "B.DTT Dialysis Therapy Technology Admission 2026-27 | JKKN",
+        seoTitle: "B.DTT Dialysis Therapy Technology Admission 2027-28 | JKKN",
         seoDescription: "Apply for B.DTT (Dialysis Therapy Technology) at JKKN College, Tamil Nadu. ₹1.1L/yr MQ, 5 seats, 4-yr course, placement support. No NEET needed.",
         seoKeywords: [
             "bsc dialysis technology admission tamilnadu",
-            "bsc dialysis admission 2026",
+            "bsc dialysis admission 2027",
             "dialysis technology course fees",
             "dialysis technician course tamilnadu",
             "jkkn dialysis technology admission",
@@ -238,7 +238,7 @@ export const admissionCourses: AdmissionCourse[] = [
         ],
         faqs: [
             { q: "What is the job role of a BSc Dialysis Technologist?", a: "A BSc Dialysis Technologist sets up and operates haemodialysis machines, monitors patients during 4-hour dialysis sessions, manages vascular access (AV fistulas, catheters), performs CRRT in ICU, handles peritoneal dialysis, manages water treatment systems, and assists nephrologists. They typically handle 2-3 patients per shift in a dialysis unit." },
-            { q: "Is Bachelor of Dialysis Therapy Technology (B.DTT) in demand in 2026?", a: "Very high demand. India has 2.2 lakh+ new end-stage kidney disease patients yearly but only ~12,000 trained dialysis technicians — a severe shortage. Government's PMNDP scheme has opened dialysis centres in every district. Private chains like NephroPlus, DaVita, and Apollo Dialysis hire 500+ BSc Dialysis grads each year." },
+            { q: "Is Bachelor of Dialysis Therapy Technology (B.DTT) in demand in 2027?", a: "Very high demand. India has 2.2 lakh+ new end-stage kidney disease patients yearly but only ~12,000 trained dialysis technicians — a severe shortage. Government's PMNDP scheme has opened dialysis centres in every district. Private chains like NephroPlus, DaVita, and Apollo Dialysis hire 500+ BSc Dialysis grads each year." },
             { q: "What is the fee for Bachelor of Dialysis Therapy Technology (B.DTT) at JKKN?", a: "Management Quota (MQ) fee is ₹1,10,000 per year — total ₹4,40,000 for 4 years. Government Quota (GQ) fee is As Per Government Norm. The MQ fee includes uniform and hospital training; hostel and bus are separate. Installment options, education loan support, and scholarships available." },
             { q: "How many seats are there for Bachelor of Dialysis Therapy Technology (B.DTT) at JKKN?", a: "5 sanctioned seats. Government Quota candidates are allotted from this same sanctioned intake through Tamil Nadu Government counselling — they are not additional seats." },
             { q: "Can I do MSc or further study after Bachelor of Dialysis Therapy Technology (B.DTT)?", a: "Yes — after B.DTT, you can pursue MSc Renal Sciences, MSc Medical Lab Technology, MBA Hospital Administration, or specialised certifications like ASN Nephrology Technologist (US) and AVR (Australia). Many grads also become dialysis unit managers or trainers." }
@@ -262,7 +262,7 @@ export const admissionCourses: AdmissionCourse[] = [
         eligibility: [
             "+2 with Physics, Chemistry, Biology (or Botany and Zoology)",
             "No minimum percentage (TN allied prospectus 2026-27)",
-            "Age 17+ as on 31 Dec 2026",
+            "Age 17+ as on 31 December of the admission year",
             "English as compulsory subject in +2",
             "Medical fitness certificate from registered practitioner"
         ],
@@ -276,10 +276,10 @@ export const admissionCourses: AdmissionCourse[] = [
         internship: "1 year internship rotation across CT, MRI, Ultrasound, X-ray, Cath Lab, and Interventional Radiology at partner hospitals.",
         iconKey: "scan-line",
         seoTitle: "B.MRIT Medical Radiology & Imaging Admission | JKKN AHS",
-        seoDescription: "Four-year B.MRIT (Medical Radiology and Imaging Technology) at JKKN AHS. Five university-sanctioned seats. Eligibility, fees and how to apply for 2026-27.",
+        seoDescription: "Four-year B.MRIT (Medical Radiology and Imaging Technology) at JKKN AHS. Five university-sanctioned seats. Eligibility, fees and how to apply for 2027-28.",
         seoKeywords: [
             "bsc radiology imaging technology admission tamilnadu",
-            "bsc radiology admission 2026 tamilnadu",
+            "bsc radiology admission 2027 tamilnadu",
             "radiology imaging course fees tamilnadu",
             "bsc medical imaging admission",
             "jkkn radiology admission",
@@ -344,7 +344,7 @@ export const admissionCourses: AdmissionCourse[] = [
         eligibility: [
             "+2 with Physics, Chemistry, Biology (PCB), or Physics, Chemistry, Maths",
             "No minimum percentage (TN allied prospectus 2026-27)",
-            "Age 17+ as on 31 Dec 2026",
+            "Age 17+ as on 31 December of the admission year",
             "English as compulsory subject in +2",
             "Medical fitness certificate from registered practitioner"
         ],
@@ -357,14 +357,14 @@ export const admissionCourses: AdmissionCourse[] = [
         bestFor: "Learners who enjoy fast-paced surgical environments and want broad multi-speciality OT exposure with reliable placement.",
         internship: "1 year rotation across General Surgery, Ortho, Neuro, Cardiac, OB-GYN, Paediatric, and Day-Care OTs at partner hospitals.",
         iconKey: "scissors",
-        seoTitle: "B.AOTT Anaesthesia & OT Technology Admission 2026-27 | JKKN",
+        seoTitle: "B.AOTT Anaesthesia & OT Technology Admission 2027-28 | JKKN",
         seoDescription: "Apply for B.AOTT (Anaesthesia & OT Technology) admission at JKKN College. ₹1.7L/yr MQ, 10 seats, 4-yr course, placement support. No NEET.",
         seoKeywords: [
             "bsc operation theatre technology admission tamilnadu",
             "bsc anaesthesia technology admission",
             "ot technician course tamilnadu",
             "anaesthesia technician course admission",
-            "bsc ot anaesthesia admission 2026",
+            "bsc ot anaesthesia admission 2027",
             "jkkn operation theatre admission",
             "surgical technologist course tamilnadu",
             "ot technology fees tamilnadu",
@@ -427,7 +427,7 @@ export const admissionCourses: AdmissionCourse[] = [
         eligibility: [
             "+2 with Physics, Chemistry, Biology (or Botany and Zoology)",
             "No minimum percentage (TN allied prospectus 2026-27)",
-            "Age 17+ as on 31 Dec 2026",
+            "Age 17+ as on 31 December of the admission year",
             "English as compulsory subject in +2",
             "Medical fitness certificate from registered practitioner"
         ],
@@ -440,11 +440,11 @@ export const admissionCourses: AdmissionCourse[] = [
         bestFor: "Learners drawn to critical care, ICU work, and post-COVID high-demand respiratory medicine — with strong abroad migration pathways.",
         internship: "1 year ICU + Pulmonology rotation at JKKN — adult MICU, SICU, neonatal NICU, paediatric PICU, and Sleep Lab postings.",
         iconKey: "wind",
-        seoTitle: "B.RT Respiratory Technology Admission 2026-27 in TN | JKKN",
+        seoTitle: "B.RT Respiratory Technology Admission 2027-28 in TN | JKKN",
         seoDescription: "Apply for B.RT (Respiratory Technology) admission at JKKN College, Tamil Nadu. ₹1.1L/yr MQ, 10 seats, 4-yr course, placement support. Strong abroad scope.",
         seoKeywords: [
             "bsc respiratory therapy admission tamilnadu",
-            "bsc respiratory therapy admission 2026",
+            "bsc respiratory therapy admission 2027",
             "respiratory therapy course fees tamilnadu",
             "respiratory therapist course admission",
             "jkkn respiratory therapy admission",
@@ -511,7 +511,7 @@ export const admissionCourses: AdmissionCourse[] = [
         eligibility: [
             "+2 with Physics, Chemistry, Biology (or Botany and Zoology)",
             "No minimum percentage (TN allied prospectus 2026-27)",
-            "Age 17+ as on 31 Dec 2026",
+            "Age 17+ as on 31 December of the admission year",
             "English as compulsory subject in +2",
             "Medical fitness certificate from registered practitioner"
         ],
@@ -524,11 +524,11 @@ export const admissionCourses: AdmissionCourse[] = [
         bestFor: "Learners who want a doctor-adjacent clinical role and a bridge to international PA careers.",
         internship: "1 year rotation across General Medicine, Cardiology, Neurology, Oncology, OB-GYN, Paediatrics, and Emergency at partner hospitals.",
         iconKey: "user-check",
-        seoTitle: "B.PA Physician Associates Admission 2026-27 in TN | JKKN",
+        seoTitle: "B.PA Physician Associates Admission 2027-28 in TN | JKKN",
         seoDescription: "Apply for B.PA (Physician Associates) admission at JKKN College, Tamil Nadu. ₹1.3L/yr MQ, 10 seats, 4-yr course, US/UK PA bridge pathway.",
         seoKeywords: [
             "bsc physician assistant admission tamilnadu",
-            "bsc physician assistant admission 2026",
+            "bsc physician assistant admission 2027",
             "physician assistant course fees tamilnadu",
             "bsc pa admission tamilnadu",
             "jkkn physician assistant admission",
@@ -593,7 +593,7 @@ export const admissionCourses: AdmissionCourse[] = [
         eligibility: [
             "+2 with Physics, Chemistry, Biology (or Botany and Zoology)",
             "No minimum percentage (TN allied prospectus 2026-27)",
-            "Age 17+ as on 31 Dec 2026",
+            "Age 17+ as on 31 December of the admission year",
             "English as compulsory subject in +2",
             "Medical fitness certificate from registered practitioner"
         ],
@@ -606,11 +606,11 @@ export const admissionCourses: AdmissionCourse[] = [
         bestFor: "Learners passionate about intensive care, ECMO, and life-support technology — high-pressure but extremely rewarding clinical work.",
         internship: "1 year rotation across MICU, SICU, CCU, NICU and PICU at partner hospitals.",
         iconKey: "siren",
-        seoTitle: "BSc Critical Care Technology Admission 2026-27 Tamil Nadu | JKKN",
+        seoTitle: "BSc Critical Care Technology Admission 2027-28 Tamil Nadu | JKKN",
         seoDescription: "Apply for BSc Critical Care Technology admission at JKKN College. ₹1.1L/yr MQ, 10 seats, 4-yr course, placement support. Strong ICU career scope.",
         seoKeywords: [
             "bsc critical care technology admission tamilnadu",
-            "bsc critical care admission 2026",
+            "bsc critical care admission 2027",
             "critical care course fees tamilnadu",
             "icu technologist course admission",
             "jkkn critical care admission",
@@ -651,7 +651,7 @@ export const admissionCourses: AdmissionCourse[] = [
         ],
         faqs: [
             { q: "What does a BSc Critical Care Technologist do?", a: "A Critical Care Technologist operates ICU equipment (ventilators, monitors, infusion pumps, ECMO machines), performs ABG analysis, assists intensivists with intubation/central lines, manages haemodynamic monitoring, runs CRRT, participates in Code Blue responses, and provides 24/7 critical patient care in MICU/SICU/CCU/NICU." },
-            { q: "Is BSc Critical Care a good career in 2026?", a: "Excellent — post-COVID India added 2 lakh+ ICU beds with massive ongoing shortage of trained critical care professionals. ICUs operate 24/7 with high staffing ratios." },
+            { q: "Is BSc Critical Care a good career in 2027?", a: "Excellent — post-COVID India added 2 lakh+ ICU beds with massive ongoing shortage of trained critical care professionals. ICUs operate 24/7 with high staffing ratios." },
             { q: "What is the fee for BSc Critical Care Technology at JKKN?", a: "Management Quota (MQ) annual fee is ₹1,10,000 — total ₹4,40,000 for 4 years. Government Quota (GQ) fee is As Per Government Norm. The MQ fee includes uniform and hospital training; hostel and bus are separate. Installments and scholarships available." },
             { q: "How many seats for BSc Critical Care at JKKN?", a: "10 sanctioned seats. Government Quota candidates are allotted from this same sanctioned intake through Tamil Nadu Government counselling — they are not additional seats." },
             { q: "Will I learn ECMO during BSc Critical Care?", a: "Hands-on ECMO exposure depends on whether the partner hospital where you do the internship runs an ECMO programme, so ask the admission office before you join. ELSO certification after graduation is the usual route to ECMO specialist roles." },
@@ -676,7 +676,7 @@ export const admissionCourses: AdmissionCourse[] = [
         eligibility: [
             "+2 with PCB (or Botany and Zoology), or Commerce or Arts",
             "Minimum 50% (OC) / 40% (BC, BCM, MBC, DNC, SC, SCA, ST) aggregate",
-            "Age 17+ as on 31 Dec 2026",
+            "Age 17+ as on 31 December of the admission year",
             "English as compulsory subject in +2",
             "Medical fitness certificate from registered practitioner"
         ],
@@ -693,7 +693,7 @@ export const admissionCourses: AdmissionCourse[] = [
         seoDescription: "Apply for B.Sc. HIM (Health Information Management) at JKKN College. ₹60K/yr MQ (lowest fee), 15 seats, 4-yr course, medical coding & HIM careers.",
         seoKeywords: [
             "bsc medical record science admission tamilnadu",
-            "bsc medical record admission 2026",
+            "bsc medical record admission 2027",
             "medical record science fees tamilnadu",
             "medical coding course tamilnadu",
             "jkkn medical record admission",
@@ -760,7 +760,7 @@ export const admissionCourses: AdmissionCourse[] = [
         eligibility: [
             "+2 with Physics, Chemistry, Biology (or Botany and Zoology)",
             "No minimum percentage (TN allied prospectus 2026-27)",
-            "Age 17+ as on 31 Dec 2026",
+            "Age 17+ as on 31 December of the admission year",
             "English as compulsory subject in +2",
             "Medical fitness certificate from registered practitioner"
         ],
@@ -773,11 +773,11 @@ export const admissionCourses: AdmissionCourse[] = [
         bestFor: "Learners who thrive in fast-paced, high-stakes trauma and emergency medicine — drawn to saving lives in critical moments.",
         internship: "1 year rotation in ER, Trauma Bay, Ambulance Service, Disaster Management cell, and Toxicology unit at partner hospitals.",
         iconKey: "siren",
-        seoTitle: "Emergency Medical Technologist Admission 2026-27 | JKKN",
+        seoTitle: "Emergency Medical Technologist Admission 2027-28 | JKKN",
         seoDescription: "Apply for Emergency Medical Technologist (Paramedic) admission at JKKN College. ₹1.1L/yr MQ, 10 seats, 4-yr course, placement support. Trauma & ER focus.",
         seoKeywords: [
             "bsc accident emergency care admission tamilnadu",
-            "bsc emergency care admission 2026",
+            "bsc emergency care admission 2027",
             "emergency care course fees tamilnadu",
             "trauma care course admission",
             "jkkn emergency care admission",

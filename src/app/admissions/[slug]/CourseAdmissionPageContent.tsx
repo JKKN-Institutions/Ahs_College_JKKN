@@ -90,7 +90,7 @@ function Hero({ course }: { course: AdmissionCourse }) {
                         {iconMap[course.iconKey]}
                     </div>
                     <span className="inline-block text-[#ffde59] font-bold tracking-widest uppercase text-xs mb-3 px-4 py-1.5 bg-white/10 rounded-full">
-                        Course-Wise Admission 2026-27
+                        Course-Wise Admission 2027-28
                     </span>
                     <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black mb-4 leading-tight max-w-4xl">
                         {course.name}<br />
@@ -324,7 +324,7 @@ function CTASection({ course }: { course: AdmissionCourse }) {
             <div className="max-w-4xl mx-auto px-4 text-center">
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-black mb-3">Ready to Apply for {course.shortName}?</h2>
                 <p className="text-white/80 mb-7 max-w-2xl mx-auto text-sm sm:text-base">
-                    Submit your application for the 2026-27 batch. Merit-based admission, no NEET required.
+                    Send your enquiry for the 2027-28 batch. Merit-based admission, no NEET required.
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-3 justify-center mb-6">
