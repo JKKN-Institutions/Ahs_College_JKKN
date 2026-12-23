@@ -65,6 +65,7 @@ export const OFFICIAL_FACT_PHRASES: readonly Pair[] = [
   // NAAC
   ['<strong>NAAC A+ accredited</strong>, affiliated to', `<strong>${NAAC_HOLDER}</strong>. Affiliated to`],
   ['NAAC A+ accredited, affiliated to', `${NAAC_HOLDER}. Affiliated to`],
+  ['</strong>, is <strong>NAAC A+</strong> accredited and affiliated to', '</strong>, and is affiliated to'],
   ['is <strong>NAAC A+</strong> accredited and affiliated to', 'is affiliated to'],
   ['<strong>NAAC A+</strong> accredited, affiliated to', 'Affiliated to'],
   ['<strong>NAAC A+</strong>', NAAC_HOLDER],
@@ -92,6 +93,10 @@ export const OFFICIAL_FACT_PHRASES: readonly Pair[] = [
   ['wrong subject combination, or an aggregate below the floor.', 'wrong subject combination, or below 50% for Health Information Management.'],
   ['alongside the 12th PCB and minimum-marks requirements', 'alongside the 12th PCB requirement'],
   ['if claiming the SC/ST or OBC relaxation', 'if claiming a reserved category'],
+
+  // word counts printed in two quick answers that are now a different length
+  ['<strong>Quick answer (52 words):</strong> B.Sc Physician Assistant', '<strong>Quick answer:</strong> B.Sc Physician Assistant'],
+  ['<strong>Quick answer (54 words):</strong> Allied health earnings', '<strong>Quick answer:</strong> Allied health earnings'],
 
   // apply link
   ['href="https://www.jkkn.ac.in/apply"', `href="${APPLY_FORM}"`],
