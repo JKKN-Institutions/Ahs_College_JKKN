@@ -111,7 +111,6 @@ export default async function CourseAdmissionPage(
         timeToComplete: course.durationISO,
         educationalCredentialAwarded: course.name,
         numberOfCredits: 160,
-        applicationDeadline: "2026-07-31",
         offers: {
             "@type": "Offer",
             category: "Management Quota",
