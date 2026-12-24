@@ -22,17 +22,23 @@ export default function CareersPage() {
                     </div>
                 </section>
 
-                {/* Job Portal Embed */}
+                {/* Jobs live on the main JKKN site (from MyJKKN); applications go to HR there. */}
                 <section className="py-10 px-4">
                     <div className="max-w-5xl mx-auto">
-                        <iframe
-                            src="https://jobs.cvviz.com/jkkn_institutions"
-                            title="JKKN Institutions Job Portal"
-                            className="w-full rounded-xl border border-gray-200 shadow-md"
-                            style={{ height: '80vh', minHeight: '600px' }}
-                            loading="lazy"
-                            allow="fullscreen"
-                        />
+                        <div className="rounded-xl border border-gray-200 bg-white p-6 text-center shadow-md md:p-10">
+                            <h2 className="text-xl md:text-2xl font-bold text-[#0b6d41] mb-3">
+                                Current openings
+                            </h2>
+                            <p className="text-gray-700 text-base max-w-xl mx-auto mb-6">
+                                Open jobs at JKKN AHS and all JKKN institutions are on our main website. You can search by role and apply online there.
+                            </p>
+                            <a
+                                href="https://www.jkkn.ac.in/careers"
+                                className="inline-flex min-h-12 items-center justify-center rounded-lg bg-[#0b6d41] px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-[#095633]"
+                            >
+                                See open jobs and apply
+                            </a>
+                        </div>
                     </div>
                 </section>
             </main>
