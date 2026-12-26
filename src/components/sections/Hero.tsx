@@ -7,6 +7,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Play, CheckCircle2 } from 'lucide-react';
 import EnquiryButton from '@/components/lead/EnquiryButton';
 import AhsEnquiryForm from '@/components/lead/AhsEnquiryForm';
+import HomeCoursePicker from '@/components/HomeCoursePicker';
 import { siteConfig } from '@/lib/site-config';
 
 export function Hero() {
@@ -50,6 +51,11 @@ export function Hero() {
                         <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-3xl xl:text-4xl font-black text-white leading-[1.2] mb-3 sm:mb-4">
                             Paramedical &amp; Allied Health Degree Courses in Komarapalayam — <span className="text-[#ffde59]">Shape Your Healthcare Career</span> at JKKN
                         </h1>
+
+                        {/* Course cards right under the heading (2026-12-26, lib/home-courses.ts) */}
+                        <div className="mb-6">
+                          <HomeCoursePicker />
+                        </div>
 
                         <p className="voice-answer text-sm sm:text-base text-white/90 mb-4 sm:mb-6 max-w-2xl leading-relaxed">
                             Join JKKN College of Allied Health Sciences and become a vital part of modern healthcare. 9 specialized UG programs, hospital training partnerships, and placement support.
