@@ -10,13 +10,20 @@ import { siteConfig } from "@/lib/site-config";
 import type { AdmissionCourse } from "@/lib/admission-courses";
 import {
     Clock, IndianRupee, Users, TrendingUp, CheckCircle2, Briefcase,
-    Stethoscope, Target, ArrowRight, ChevronRight,
-    Phone, Mail, MapPin, Plus, Minus, HeartPulse, Activity, ScanLine,
-    Scissors, Wind, UserCheck, Siren, FileText, BookOpen, GraduationCap,
-    Wrench, Zap, Star
+    Stethoscope, Target, ArrowRight, ChevronRight, Phone, Mail,
+    MapPin, Plus, Minus, HeartPulse, Activity, ScanLine,
+    Scissors, Wind, UserCheck, Siren, FileText, BookOpen,
+    GraduationCap, Wrench, Zap, Star
 } from "lucide-react";
 import AhsEnquiryForm from "@/components/lead/AhsEnquiryForm";
+import { CourseTopFacts } from "@/components/CourseTopFacts";
+import type { CourseQuickFacts } from "@/lib/course-quick-facts";
 import { DEFAULT_PROGRAMME_BY_PAGE } from "@/lib/ahs-programmes";
+
+// Dates from the Selection Committee notices on tnmedicalselection.net (last date extended by the notice of
+// 6 July 2026), read 28 December 2026. Change this line on the day the 2027-28 notification is out.
+const COUNSELLING =
+    "2027-28 dates are not announced yet. Last year: apply 21 June to 12 July, rank list 12 August, Round 1 result 3 September 2026.";
 
 const iconMap: Record<string, React.ReactNode> = {
     "heart-pulse": <HeartPulse className="w-6 h-6" />,
@@ -32,9 +39,10 @@ const iconMap: Record<string, React.ReactNode> = {
 interface Props {
     course: AdmissionCourse;
     otherCourses: AdmissionCourse[];
+    facts: CourseQuickFacts;
 }
 
-export default function CourseAdmissionPageContent({ course, otherCourses }: Props) {
+export default function CourseAdmissionPageContent({ course, otherCourses, facts }: Props) {
     return (
         <div className="min-h-screen flex flex-col bg-[#fbfbee]">
             <Navbar />
@@ -49,7 +57,7 @@ export default function CourseAdmissionPageContent({ course, otherCourses }: Pro
                     />
                 </div>
 
-                <Hero course={course} />
+                <Hero course={course} facts={facts} />
                 <StatsStrip course={course} />
                 <AboutSection course={course} />
                 <WhyChooseSection course={course} />
@@ -80,35 +88,42 @@ export default function CourseAdmissionPageContent({ course, otherCourses }: Pro
     );
 }
 
-function Hero({ course }: { course: AdmissionCourse }) {
+// The course facts and the enquiry form come first (2026-12-28, user's OK): until then the page's only form sat
+// 14 phone screens down. AhsEnquiryForm itself is unchanged and the form at the foot of the page stays.
+function Hero({ course, facts }: { course: AdmissionCourse; facts: CourseQuickFacts }) {
     return (
-        <section className="bg-gradient-to-br from-[#0b6d41] via-[#085231] to-[#042d1a] text-white py-14 md:py-20 relative overflow-hidden">
+        <section className="bg-gradient-to-br from-[#0b6d41] via-[#085231] to-[#042d1a] text-white pt-4 pb-14 lg:pt-8 md:pb-20 relative overflow-hidden">
             <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-5"></div>
             <div className="max-w-6xl mx-auto px-4 relative z-10">
-                <div className="flex flex-col items-center text-center">
-                    <div className="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center text-[#ffde59] mb-4">
-                        {iconMap[course.iconKey]}
+                <div className="flex flex-col lg:flex-row gap-4 lg:gap-12 items-start mb-8 lg:mb-11">
+                    <div className="w-full lg:flex-1 lg:min-w-0">
+                        <span className="inline-block text-[#ffde59] font-bold tracking-widest uppercase text-xs mb-3 px-4 py-1.5 bg-white/10 rounded-full">
+                            Course-Wise Admission 2027-28
+                        </span>
+                        <h1 className="text-[26px] sm:text-3xl xl:text-[42px] font-black mb-3 leading-tight">
+                            {course.name}<br />
+                            <span className="text-[#ffde59] text-lg sm:text-xl xl:text-2xl">Admission at JKKN College, Tamil Nadu</span>
+                        </h1>
+                        {course.formerName && (
+                            <p className="text-white/80 text-sm sm:text-base font-semibold mb-3">Formerly {course.formerName}</p>
+                        )}
+                        <CourseTopFacts facts={facts} counselling={COUNSELLING} />
                     </div>
-                    <span className="inline-block text-[#ffde59] font-bold tracking-widest uppercase text-xs mb-3 px-4 py-1.5 bg-white/10 rounded-full">
-                        Course-Wise Admission 2027-28
-                    </span>
-                    <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black mb-4 leading-tight max-w-4xl">
-                        {course.name}<br />
-                        <span className="text-[#ffde59] text-xl sm:text-2xl md:text-3xl">Admission at JKKN College, Tamil Nadu</span>
-                    </h1>
-                    {course.formerName && (
-                        <p className="text-white/80 text-sm sm:text-base font-semibold -mt-2 mb-4">Formerly {course.formerName}</p>
-                    )}
+                    <section aria-label="Admission enquiry" className="w-full max-w-xl mx-auto lg:mx-0 lg:w-[480px] lg:shrink-0 text-foreground">
+                        <div className="bg-[#0b6d41] border border-white/35 rounded-xl sm:rounded-2xl p-3 sm:p-6">
+                            <h2 className="mb-3 px-1 sm:px-0 sm:mb-4 text-xl sm:text-2xl font-bold text-white leading-snug">
+                                {`Get ${facts.heading} Fee & Admission Details`}
+                            </h2>
+                            <AhsEnquiryForm sourcePage={`admissions-${course.slug}-top`} defaultProgrammeId={DEFAULT_PROGRAMME_BY_PAGE[course.slug]} compact />
+                        </div>
+                    </section>
+                </div>
+                <div className="flex flex-col items-center text-center">
                     <p className="text-white/90 text-sm sm:text-base md:text-lg max-w-3xl mb-6 leading-relaxed">
                         {course.description}
                     </p>
 
-                    <div className="flex flex-wrap justify-center gap-3 mb-7 text-sm">
-                        <span className="bg-white/15 px-4 py-1.5 rounded-full font-semibold">{course.duration}</span>
-                        <span className="bg-white/15 px-4 py-1.5 rounded-full font-semibold">{course.mqFee} (MQ)</span>
-                        <span className="bg-white/15 px-4 py-1.5 rounded-full font-semibold">Seats: {course.seats}</span>
-                        <span className="bg-[#ffde59] text-[#042d1a] px-4 py-1.5 rounded-full font-bold">No NEET Required</span>
-                    </div>
+                    <span className="bg-[#ffde59] text-[#042d1a] px-4 py-1.5 rounded-full font-bold text-sm mb-7">No NEET Required</span>
 
                     <div className="flex flex-col sm:flex-row gap-3">
                         <a

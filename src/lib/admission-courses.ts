@@ -92,7 +92,7 @@ export const admissionCourses: AdmissionCourse[] = [
         bestFor: "Learners who want interventional cardiology work and the option of a career abroad.",
         internship: "1 year internship at partner hospitals — rotations across Cardiology OPD, CTVS, ICCU, Cath Lab, and Echo Lab.",
         iconKey: "heart-pulse",
-        seoTitle: "BSc Cardiac Technology Admission 2027-28 in Tamil Nadu | JKKN College",
+        seoTitle: "BSc Cardiac Technology Admission 2027: Form, Dates, Fees | JKKN",
         seoDescription: "Apply for BSc Cardiac Technology admission 2027-28 at JKKN College, Tamil Nadu. ₹1.7L/yr MQ, 7 seats, 4-yr course, placement support. No NEET required.",
         seoKeywords: [
             "bsc cardiac technology admission tamilnadu",

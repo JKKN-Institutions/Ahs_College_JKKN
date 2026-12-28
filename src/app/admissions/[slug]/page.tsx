@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { createPageMetadata } from "@/lib/metadata";
 import { admissionCourses, getAllCourseSlugs, getCourseBySlug } from "@/lib/admission-courses";
+import { COURSE_QUICK_FACTS } from "@/lib/course-quick-facts";
 import CourseAdmissionPageContent from "./CourseAdmissionPageContent";
 
 export async function generateStaticParams() {
@@ -153,7 +154,7 @@ export default async function CourseAdmissionPage(
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(programSchema) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(speakableSchema) }} />
-            <CourseAdmissionPageContent course={course} otherCourses={otherCourses} />
+            <CourseAdmissionPageContent course={course} otherCourses={otherCourses} facts={COURSE_QUICK_FACTS[course.slug]} />
         </>
     );
 }
