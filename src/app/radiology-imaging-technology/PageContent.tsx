@@ -19,6 +19,7 @@ import AhsEnquiryForm from "@/components/lead/AhsEnquiryForm";
 import { DEFAULT_PROGRAMME_BY_PAGE } from "@/lib/ahs-programmes";
 import { RadiologyCollegesTamilNadu } from "@/components/RadiologyCollegesTamilNadu";
 import { CourseQuickAnswer } from "@/components/CourseQuickAnswer";
+import { CourseTopFacts } from "@/components/CourseTopFacts";
 import { COURSE_QUICK_FACTS } from "@/lib/course-quick-facts";
 
 const QUICK_FACTS = COURSE_QUICK_FACTS["radiology-imaging-technology"];
@@ -44,20 +45,19 @@ export default function RadiologyImagingTechnology() {
                         { label: 'Medical Radiology and Imaging Technology' }
                     ]} />
                 </div>
-                <HeroSection />
-                <StatsSection />
-                <CourseQuickAnswer facts={QUICK_FACTS} />
-                {/* Lead option #4 (round 2, 2026-11-10, user OK in chat): the course-selected form sat 20-23 phone
-                    screens down (#enquiry-form below, kept as it is). A compact copy right after the course answer box,
-                    tagged radiology-imaging-technology-top. Same frame as the homepage AdmissionJourney card; AhsEnquiryForm itself is unchanged. */}
-                <section aria-label="Admission enquiry" className="px-4 py-6 sm:py-8">
-                    <div className="max-w-xl mx-auto bg-[#0b6d41] rounded-xl sm:rounded-2xl p-3 sm:p-6">
+                {/* The compact, course-selected form (tagged radiology-imaging-technology-top; lead option #4, 2026-11-10) moved from
+                    under the course answer box into the hero on 2026-12-28, user's OK. AhsEnquiryForm itself is
+                    unchanged, and #enquiry-form below is kept as it is. */}
+                <HeroSection>
+                    <div className="w-full max-w-xl mx-auto bg-[#0b6d41] rounded-xl sm:rounded-2xl p-3 sm:p-6">
                         <h2 className="mb-3 px-1 sm:px-0 sm:mb-4 text-xl sm:text-2xl font-bold text-white leading-snug">
                             {`Get ${QUICK_FACTS.heading} Fee & Admission Details`}
                         </h2>
                         <AhsEnquiryForm sourcePage="radiology-imaging-technology-top" defaultProgrammeId={DEFAULT_PROGRAMME_BY_PAGE["radiology-imaging-technology"]} compact />
                     </div>
-                </section>
+                </HeroSection>
+                <StatsSection />
+                <CourseQuickAnswer facts={QUICK_FACTS} />
                 <AboutSection />
                 <EligibilitySection />
                 <SyllabusSection />
@@ -179,16 +179,22 @@ export default function RadiologyImagingTechnology() {
 }
 
 // 1. Hero Section
-function HeroSection() {
+function HeroSection({ children }: { children: React.ReactNode }) {
     return (
-        <section className="bg-[#fbfbee] text-[#0b6d41] py-20 relative overflow-hidden">
-            <div className="max-w-7xl mx-auto px-4 relative z-10 flex flex-col md:flex-row gap-12 items-center">
-                <div className="md:w-1/2">
+        <section className="bg-[#fbfbee] text-[#0b6d41] pt-2 pb-20 md:pt-6 relative overflow-hidden">
+            <div className="max-w-7xl mx-auto px-4 relative z-10 flex flex-col lg:flex-row gap-5 lg:gap-12 items-start">
+                <div className="w-full lg:w-1/2">
                     <span className="text-[#0b6d41] font-bold tracking-widest uppercase text-xs mb-4 block p-1 bg-[#0b6d41]/10 w-fit rounded">Allied Health Sciences</span>
-                    <h1 className="text-4xl md:text-6xl font-black mb-6 leading-tight">
+                    <h1 className="text-3xl sm:text-4xl xl:text-5xl font-black mb-4 leading-tight">
                         Bachelor of <span className="text-[#0b6d41]">Medical Radiology and Imaging Technology</span> (B.MRIT)
                     </h1>
-                    <p className="text-base md:text-lg font-semibold text-gray-500 -mt-4 mb-6">Formerly B.Sc Radiology &amp; Imaging Technology</p>
+                    <p className="text-base md:text-lg font-semibold text-gray-500 -mt-2 mb-4">Formerly B.Sc Radiology &amp; Imaging Technology</p>
+                    <CourseTopFacts facts={QUICK_FACTS} />
+                </div>
+                <section aria-label="Admission enquiry" className="w-full lg:w-1/2 text-foreground">{children}</section>
+            </div>
+            <div className="max-w-7xl mx-auto px-4 mt-10 relative z-10 flex flex-col md:flex-row gap-12 items-center">
+                <div className="md:w-1/2">
                     <p className="text-gray-600 text-lg mb-8 leading-relaxed">
                         Embark on a rewarding career in diagnostic imaging. Our comprehensive 3 Years + 1 Year Internship program prepares Learners to become skilled radiography technologists, mastering X-ray, CT scan, MRI, ultrasound, mammography, and advanced radiological procedures for accurate disease diagnosis and treatment planning.
                     </p>
