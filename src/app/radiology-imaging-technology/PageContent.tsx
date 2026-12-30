@@ -51,7 +51,7 @@ export default function RadiologyImagingTechnology() {
                 <HeroSection>
                     <div className="w-full max-w-xl mx-auto bg-[#0b6d41] rounded-xl sm:rounded-2xl p-3 sm:p-6">
                         <h2 className="mb-3 px-1 sm:px-0 sm:mb-4 text-xl sm:text-2xl font-bold text-white leading-snug">
-                            {`Get ${QUICK_FACTS.heading} Fee & Admission Details`}
+                            Get B.Sc Radiology (B.MRIT) Fee &amp; Admission Details
                         </h2>
                         <AhsEnquiryForm sourcePage="radiology-imaging-technology-top" defaultProgrammeId={DEFAULT_PROGRAMME_BY_PAGE["radiology-imaging-technology"]} compact />
                     </div>
