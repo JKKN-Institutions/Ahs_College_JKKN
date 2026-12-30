@@ -1,22 +1,18 @@
-"use client";
-
-import EnquirySection from "@/components/lead/EnquirySection";
-import React, { useState } from 'react';
+// Admissions hub, new layout 2026-12-30 (user's OK): the enquiry form in the first screen, one course table with
+// both quotas, every block visible at once (36 blocks used to stay at opacity 0 until they were scrolled to), and
+// the course list once instead of twice. Server component: FAQ is <details>, so every answer stays in the HTML.
+// AhsEnquiryForm is the frozen form (scripts/ahs_form_guard.py in the SEO project) and is used here unchanged.
+import type { ReactNode } from "react";
+import Link from "next/link";
+import { ArrowRight, Check, ChevronDown, ChevronRight, Home, Mail, MapPin, Phone } from "lucide-react";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import AhsEnquiryForm from "@/components/lead/AhsEnquiryForm";
+import EnquiryButton from "@/components/lead/EnquiryButton";
+import { DEFAULT_PROGRAMME_BY_PAGE } from "@/lib/ahs-programmes";
 import { nodeText } from "@/lib/node-text";
-import Link from 'next/link';
-import { Navbar } from '@/components/layout/Navbar';
-import { Footer } from '@/components/layout/Footer';
-import { Breadcrumb } from '@/components/Breadcrumb';
-import { motion, AnimatePresence } from 'framer-motion';
-import { siteConfig } from '@/lib/site-config';
-import {
-    GraduationCap, TrendingUp, IndianRupee, Award, Hospital, Clock,
-    CheckCircle2, FileText, Phone, Mail, MapPin, ArrowRight,
-    Plus, Minus, AlertTriangle, Globe, Sparkles, Users,
-    ClipboardList, Upload, UserCheck, Calendar, CreditCard,
-    BookOpen, IdCard, Camera, Shield, Heart, Building2,
-    Stethoscope, ChevronRight
-} from 'lucide-react';
+import { siteConfig } from "@/lib/site-config";
+import AskFeeButton from "./AskFeeButton";
 
 // These four describe THIS page. They lived in layout.tsx, which also wraps
 // /admissions/<course>, so every child page carried this page's breadcrumb, its HowTo,
@@ -158,720 +154,392 @@ const speakableSchema = {
   }
 };
 
+const HERO_FACTS = [
+  "9 courses, 82 seats",
+  "NEET not needed: admission on +2 marks",
+  "3 years + 1 year internship",
+  "Management quota fee: ₹60,000 to ₹1,70,000 a year",
+];
+
+// Management-quota fee a year; same figures as /fee-structure. Change both together.
+const PROGRAMS = [
+  { name: "B.Sc Cardiac Technology", duration: "3+1 Years", fee: "₹1,70,000", seats: "7", href: "/cardiac-technology" },
+  { name: "Bachelor of Dialysis Therapy Technology (B.DTT)", duration: "3+1 Years", fee: "₹1,10,000", seats: "5", href: "/dialysis-technology" },
+  { name: "Bachelor of Medical Radiology and Imaging Technology (B.MRIT)", duration: "3+1 Years", fee: "₹1,30,000", seats: "5", href: "/radiology-imaging-technology" },
+  { name: "Bachelor of Anaesthesia and Operation Theatre Technology (B.AOTT)", duration: "3+1 Years", fee: "₹1,70,000", seats: "10", href: "/operation-theatre-anaesthesia" },
+  { name: "Bachelor of Respiratory Technology (B.RT)", duration: "3+1 Years", fee: "₹1,10,000", seats: "10", href: "/respiratory-therapy" },
+  { name: "Bachelor of Physician Associates (B.PA)", duration: "3+1 Years", fee: "₹1,30,000", seats: "10", href: "/physician-assistant" },
+  { name: "B.Sc Critical Care Technology", duration: "3+1 Years", fee: "₹1,10,000", seats: "10", href: "/critical-care-technology" },
+  { name: "Bachelor of Science in Health Information Management (B.Sc. HIM)", duration: "3+1 Years", fee: "₹60,000", seats: "15", href: "/medical-record-science" },
+  { name: "Bachelor of Emergency Medical Technologist (Paramedic)", duration: "3+1 Years", fee: "₹1,10,000", seats: "10", href: "/accident-emergency-care" },
+];
+
+const ACADEMIC = [
+  "Passed +2 or equivalent from a recognized board",
+  "Physics, Chemistry and Biology (or Botany and Zoology) as core subjects. Anaesthesia and Operation Theatre also accepts Mathematics; Health Information Management also accepts Commerce or Arts",
+  "English as a compulsory subject in +2",
+];
+
+const ADDITIONAL = [
+  "Age: 17 years or above as on 31st December of the admission year",
+  "NEET score is NOT mandatory — merit-based admission",
+  "NRI and international candidates are eligible",
+  "Medical fitness certificate from registered practitioner",
+];
+
+const STEPS = [
+  { step: 1, title: "Check Eligibility", desc: "Verify your +2 marks and subject requirements" },
+  { step: 2, title: "Apply Online", desc: "Send the enquiry form on this page, or fill the full application at jkkn.ai/apply/jkkn-admission-2026" },
+  { step: 3, title: "Upload Documents", desc: "Submit scanned copies of all required documents" },
+  { step: 4, title: "Verification", desc: "Original documents verified by admission office" },
+  { step: 5, title: "Counseling", desc: "Attend merit-based counseling and seat allotment" },
+  { step: 6, title: "Fee Payment", desc: "Pay admission fees and complete enrollment" },
+];
+
+const DOCUMENTS = [
+  { name: "10th Marksheet", desc: "Original + 2 photocopies" },
+  { name: "12th Marksheet", desc: "Original + 2 photocopies" },
+  { name: "Transfer Certificate", desc: "From last attended institution" },
+  { name: "Community Certificate", desc: "For category-based reservation" },
+  { name: "Income Certificate", desc: "For scholarship eligibility" },
+  { name: "Passport Photos", desc: "6 recent passport-size photos" },
+  { name: "Aadhaar Card", desc: "Original + photocopy" },
+  { name: "Medical Fitness Certificate", desc: "From a registered practitioner" },
+  { name: "Conduct Certificate", desc: "From last attended institution" },
+  { name: "Migration Certificate", desc: "If from other state/university" },
+];
+
+// Dates are the Tamil Nadu Selection Committee's own: window from the 2026-27 prospectus and its extension notice,
+// allotment dates from the notice titles on tnmedicalselection.net (home page re-read 30 December 2026: nothing for
+// 2027-28 yet).
+const DATES = [
+  { event: "2027-28 government-quota counselling", date: "Not announced yet (checked 30 Dec 2026)" },
+  { event: "2026-27 online application", date: "21 June to 12 July 2026" },
+  { event: "2026-27 seat allotment lists", date: "3 and 21 September, 27 and 29 October 2026; stray list 11 November" },
+  { event: "Classes for 2027-28", date: "As per your allotment order or JKKN admission letter" },
+  { event: "Management-quota admission at JKKN", date: "Enquiries open for 2027-28" },
+];
+
+const SCHOLARSHIPS = [
+  {
+    title: "Trust Scholarship (Merit Based)",
+    desc: "Available for BC/MBC/DNC/BCM category AHS Learners based on academic merit. Applicable across all Allied Health Sciences branches.",
+    highlights: ["₹5,000 – ₹10,000 per year", "Merit Quota & General Quota", "All AHS branches eligible"],
+  },
+  {
+    title: "Tamil Pudhalvan Scheme",
+    desc: "Government of Tamil Nadu scheme for boys of all communities who studied in Tamil Medium Government or Government-Aided Schools from Class 6 to 12.",
+    highlights: ["₹1,000 per month", "For boys", "Tamil Medium Govt / Govt Aided School (Class 6–12)"],
+  },
+  {
+    title: "Financial Support",
+    desc: "Flexible payment options and education loan assistance to ensure no deserving Learner is denied quality healthcare education.",
+    highlights: ["Installment payment facility", "Education loan assistance", "Contact admissions for details"],
+  },
+];
+
+const USPS: { title: string; desc: ReactNode }[] = [
+  { title: "70+ Year Legacy", desc: "Part of JKKN Educational Institutions with over 70 years of excellence in education across 10 institutions." },
+  { title: "Partner Hospital Training", desc: "Clinical postings at partner hospitals during the course and the one-year internship. The admission office can give the current list in writing." },
+  { title: "Placement Support", desc: "Dedicated placement cell running recruitment drives with partner hospitals and guiding graduates who want to work abroad." },
+  { title: "Global Opportunities", desc: "The placement cell guides graduates who want to work abroad. The college publishes no audited international placement figures." },
+  { title: "University Affiliated", desc: <>{"Affiliated to The Tamil Nadu Dr. M.G.R. Medical University, Chennai. The university lists these courses under J.K.K. Nattraja Dental College & Hospital (code 825), an institution NAAC accredited with an A grade. AISHE code C-49058. "}<Link href="/approvals" className="font-semibold text-[#0b6d41] underline underline-offset-2">Approvals and official data</Link></> },
+  { title: "Clinical Exposure", desc: "2000+ hours of hands-on clinical training across partnered hospitals with expert supervision." },
+];
+
+const FACILITIES = [
+  { name: "Learning Lab", href: "/lab" },
+  { name: "Learning Commons", href: "/library" },
+  { name: "Learning Studio", href: "/classroom" },
+  { name: "Hostel", href: "/hostel" },
+  { name: "Transport", href: "/transport" },
+  { name: "Food Court", href: "/food-court" },
+  { name: "Wi-Fi Campus", href: "/wifi" },
+  { name: "Ambulance Service", href: "/ambulance-service" },
+  { name: "Bank & Post Office", href: "/bank-post-office" },
+  { name: "Contact Us", href: "/contact" },
+];
+
+const WRAP = "mx-auto max-w-[1240px] px-4 md:px-6";
+const BAND = "py-10 lg:py-16";
+const H2 = "text-balance text-[25px] font-bold leading-[1.25] text-[#0b6d41] lg:text-[34px]";
+const H3 = "text-[17px] font-semibold leading-snug text-[#032816]";
+const BODY = "text-[15.5px] leading-[1.6] text-[#46564d] lg:text-base";
+const SMALL = "text-sm leading-relaxed text-[#46564d]";
+const CARD = "rounded-2xl border border-[#d9e7df] bg-white p-4 md:p-5";
+const CELL = "px-4 py-3 align-middle max-lg:block max-lg:p-0";
+const LINK = "font-semibold text-[#0b6d41] underline underline-offset-2";
+
+function Ticks({ items }: { items: string[] }) {
+  return (
+    <ul className={`mt-2 grid gap-2 ${BODY}`}>
+      {items.map((t) => (
+        <li key={t} className="flex gap-2.5">
+          <Check aria-hidden="true" className="mt-1 h-[18px] w-[18px] shrink-0 text-[#0b6d41]" />
+          <span>{t}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function AdmissionPage() {
+  return (
+    <div className="flex min-h-screen flex-col bg-white">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(speakableSchema) }} />
+      <Navbar />
 
-    return (
-        <div className="min-h-screen flex flex-col bg-[#fbfbee]">
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(speakableSchema) }} />
-            <Navbar />
-
-            <main className="flex-grow pt-16">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <Breadcrumb items={[
-                        { label: 'Home', href: '/' },
-                        { label: 'Admission 2027-28' }
-                    ]} />
-                </div>
-                <HeroSection />
-                <HighlightsSection />
-                <ProgramsFeesSection />
-                <EligibilitySection />
-                <AdmissionProcessSection />
-                <DocumentsSection />
-                <ImportantDatesSection />
-                <ScholarshipsSection />
-                <WhyChooseSection />
-                <FAQSection />
-                <CTASection />
-                <CrossLinksSection />
-                {/* Enquiry form (user's call 2026-11-13): an admission page with no form of its own. */}
-                <EnquirySection sourcePage="admissions" />
-            </main>
-
-            <Footer />
-        </div>
-    );
-}
-
-// 1. Hero Section
-function HeroSection() {
-    return (
-        <section className="bg-gradient-to-br from-[#0b6d41] via-[#085231] to-[#042d1a] text-white py-16 md:py-24 relative overflow-hidden">
-            <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-5"></div>
-            <div className="max-w-7xl mx-auto px-4 relative z-10 text-center">
-                <span className="inline-block text-[#ffde59] font-bold tracking-widest uppercase text-xs mb-4 px-4 py-1.5 bg-white/10 rounded-full">
-                    Admission 2027-28
-                </span>
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black mb-6 leading-tight">
-                    Shape Your Future in<br />
-                    <span className="text-[#ffde59]">Allied Health Sciences</span>
+      <main className="flex-1">
+        <section className="bg-[#0b6d41] bg-gradient-to-br from-[#0b6d41] via-[#085231] to-[#0b6d41] pb-9 pt-1 text-white lg:pb-14 lg:pt-5">
+          <div className={WRAP}>
+            <nav aria-label="Breadcrumb">
+              <ol className="flex flex-wrap items-center gap-1.5 text-sm">
+                <li>
+                  <Link href="/" className="inline-flex min-h-[44px] items-center gap-1.5 hover:underline">
+                    <Home aria-hidden="true" className="h-3.5 w-3.5" />
+                    Home
+                  </Link>
+                </li>
+                <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5" /></li>
+                <li aria-current="page" className="font-semibold">Admission 2027-28</li>
+              </ol>
+            </nav>
+            <div className="mt-1 lg:grid lg:grid-cols-[1fr_minmax(0,540px)] lg:gap-14">
+              <div className="lg:pt-6">
+                <span className="mb-3.5 inline-block rounded-full bg-white/15 px-4 py-1.5 text-[13.5px] font-semibold">Admission Enquiries Open for 2027-28</span>
+                <h1 className="text-balance text-[32px] font-bold leading-[1.18] text-white lg:text-[46px]">
+                  Allied Health Sciences Admission <span className="whitespace-nowrap text-[#ffde59]">2027-28</span>
                 </h1>
-                <p className="text-white/90 text-base sm:text-lg md:text-xl max-w-3xl mx-auto mb-8 leading-relaxed">
-                    9 Programs &bull; 82 Seats &bull; Placement Support &bull; TN Dr. MGR Medical University
-                </p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                    <a
-                        href={siteConfig.admissionFormUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-8 py-4 bg-white text-[#0b6d41] rounded-full font-bold shadow-lg hover:bg-[#ffde59] hover:text-[#042d1a] transition-all transform hover:-translate-y-1 inline-flex items-center justify-center gap-2 text-sm sm:text-base"
-                    >
-                        Apply Now <ArrowRight className="w-4 h-4" />
-                    </a>
-                    <a
-                        href={`tel:${siteConfig.phone}`}
-                        className="px-8 py-4 border-2 border-white/40 text-white rounded-full font-bold hover:bg-white/10 transition-all inline-flex items-center justify-center gap-2 text-sm sm:text-base"
-                    >
-                        <Phone className="w-4 h-4" /> Call Admissions
-                    </a>
-                </div>
+                <ul className="mt-4 grid gap-2 text-[15.5px] font-medium lg:mt-5 lg:gap-2.5 lg:text-lg">
+                  {HERO_FACTS.map((t) => (
+                    <li key={t} className="flex gap-2.5">
+                      <Check aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-[#ffde59] lg:mt-1" />
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              {/* The same white card as the home page hero. */}
+              <div id="enquiry" className="mt-6 rounded-[20px] bg-white p-5 text-foreground shadow-[0_18px_40px_rgba(3,40,22,0.35)] lg:mt-0 lg:p-7">
+                <h2 className="mb-4 text-xl font-bold leading-snug text-[#032816] lg:text-2xl">Get course fee and admission details</h2>
+                <AhsEnquiryForm sourcePage="admissions-top" compact bare />
+              </div>
             </div>
+          </div>
         </section>
-    );
-}
 
-// 2. Highlights Section
-function HighlightsSection() {
-    const highlights = [
-        { value: "9", label: "Programs", icon: <GraduationCap className="w-5 h-5" /> },
-        { value: "₹60K-1.7L", label: "Annual Fees (MQ)", icon: <IndianRupee className="w-5 h-5" /> },
-        { value: "82", label: "Sanctioned Seats", icon: <Award className="w-5 h-5" /> },
-        { value: "2019", label: "Established", icon: <Sparkles className="w-5 h-5" /> },
-        { value: "3+1 Yr", label: "Duration", icon: <Clock className="w-5 h-5" /> },
-    ];
+        <section id="programs" className={`scroll-mt-20 bg-[#f1f8f4] ${BAND}`}>
+          <div className={WRAP}>
+            <h2 className={H2}>Programs &amp; Fee Structure</h2>
+            <div className="mt-4 overflow-hidden rounded-2xl border border-[#d9e7df] bg-white lg:mt-5">
+              {/* One table. Under lg each row is a card: name, years and seats on the left, fee on the right. */}
+              <table className="w-full border-collapse text-left text-[15.5px] text-[#46564d] max-lg:block">
+                <thead className="bg-[#dff1e7] text-[15px] text-[#064a2a] max-lg:sr-only">
+                  <tr>
+                    {["Program", "Duration", "Seats", "Government quota", "Management quota", "Details"].map((t) => (
+                      <th key={t} scope="col" className="px-4 py-3 font-semibold">{t}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="max-lg:block">
+                  {PROGRAMS.map((p) => (
+                    <tr key={p.href} className="border-t border-[#d9e7df] max-lg:relative max-lg:block max-lg:px-4 max-lg:pb-3 max-lg:pt-3.5 max-lg:first:border-t-0">
+                      <th scope="row" className={`${CELL} max-lg:pr-[104px] lg:w-[36%]`}>
+                        <Link href={p.href} className={`block ${H3} hover:text-[#0b6d41]`}>{p.name}</Link>
+                      </th>
+                      <td className={`${CELL} max-lg:!inline max-lg:text-sm max-lg:after:content-[',_'] lg:whitespace-nowrap`}>{p.duration}</td>
+                      <td className={`${CELL} max-lg:!inline max-lg:text-sm`}>{p.seats}<span className="lg:hidden"> seats</span></td>
+                      <td className={`${CELL} max-lg:pr-[104px] max-lg:text-sm`}><span className="lg:hidden">Government quota: </span>As Per Government Norm</td>
+                      <td className={`${CELL} max-lg:absolute max-lg:right-4 max-lg:top-3.5 max-lg:text-right`}>
+                        <span className="block text-[17px] font-bold leading-snug text-[#0b6d41]">{p.fee}</span>
+                        <span className="block text-sm">a year</span>
+                      </td>
+                      <td className={`${CELL} max-lg:mt-1.5 lg:whitespace-nowrap`}>
+                        <span className="flex items-center gap-5">
+                          <Link href={p.href} aria-label={`View details of ${p.name}`} className={`inline-flex min-h-[44px] items-center ${LINK}`}>View Details</Link>
+                          <AskFeeButton
+                            course={p.name}
+                            programmeId={DEFAULT_PROGRAMME_BY_PAGE[p.href.slice(1)]}
+                            fallbackHref={siteConfig.admissionFormUrl}
+                            className="inline-flex min-h-[44px] items-center rounded-full bg-[#0b6d41] px-5 text-[15px] font-semibold text-white hover:bg-[#085231]"
+                          />
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className={`mt-3 ${SMALL}`}>
+              Fee shown is management quota, a year. Duration 3+1 years = 3 years of study and 1 year of internship. All programs are affiliated to The Tamil Nadu Dr. M.G.R. Medical University, Chennai.{" "}
+              <Link href="/fee-structure" className={LINK}>See the full fee structure</Link>.
+            </p>
+          </div>
+        </section>
 
-    return (
-        <section className="relative z-20 -mt-8 px-4 pb-8">
-            <h2 className="sr-only">Admission Highlights</h2>
-            <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4">
-                {highlights.map((item, i) => (
-                    <motion.div
-                        key={i}
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: i * 0.08 }}
-                        className="bg-white rounded-2xl shadow-xl p-5 flex flex-col items-center text-center border-b-4 border-[#0b6d41]"
-                    >
-                        <div className="w-10 h-10 bg-[#0b6d41]/10 rounded-full flex items-center justify-center text-[#0b6d41] mb-2">
-                            {item.icon}
-                        </div>
-                        <div className="text-xl md:text-2xl font-black text-[#0b6d41]">{item.value}</div>
-                        <div className="text-xs font-bold text-gray-600 uppercase tracking-wider">{item.label}</div>
-                    </motion.div>
+        <section id="eligibility" className={`scroll-mt-20 ${BAND}`}>
+          <div className={WRAP}>
+            <h2 className={H2}>Eligibility Criteria</h2>
+            <div className="mt-4 grid gap-3 md:grid-cols-2 lg:mt-5 lg:gap-4">
+              <div className={CARD}>
+                <h3 className={H3}>Academic Requirements</h3>
+                <Ticks items={ACADEMIC} />
+              </div>
+              <div className={CARD}>
+                <h3 className={H3}>Additional Requirements</h3>
+                <Ticks items={ADDITIONAL} />
+              </div>
+            </div>
+            <p className={`mt-4 ${BODY}`}>
+              <strong className="font-semibold text-[#032816]">Minimum marks as per the TN allied prospectus 2026-27:</strong> a pass for 8 courses, all categories. Health Information Management: 50% for OC, 40% for BC / MBC / SC / ST.
+            </p>
+          </div>
+        </section>
+
+        <section id="process" className={`scroll-mt-20 bg-[#f1f8f4] ${BAND}`}>
+          <div className={WRAP}>
+            <h2 className={H2}>Admission Process</h2>
+            <ol className="mt-4 grid gap-3 md:grid-cols-2 lg:mt-5 lg:grid-cols-3 lg:gap-4">
+              {STEPS.map((s) => (
+                <li key={s.step} className={`${CARD} flex gap-3.5`}>
+                  <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#0b6d41] font-bold text-white">{s.step}</span>
+                  <div className="min-w-0">
+                    <h3 className={H3}>{s.title}</h3>
+                    <p className={`mt-1 break-words ${BODY}`}>{s.desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className={BAND}>
+          <div className={`${WRAP} grid gap-10 lg:grid-cols-2 lg:gap-16`}>
+            <div>
+              <h2 className={H2}>Important Dates</h2>
+              <dl className="mt-2">
+                {DATES.map((d) => (
+                  <div key={d.event} className="border-t border-[#d9e7df] py-3 first:border-t-0">
+                    <dt className={H3}>{d.event}</dt>
+                    <dd className={BODY}>{d.date}</dd>
+                  </div>
                 ))}
+              </dl>
+              <p className={`mt-2 ${SMALL}`}>
+                Dates subject to change. Contact the admission office at <a href={`tel:${siteConfig.phone}`} className={LINK}>{siteConfig.phone}</a> for the latest schedule. Official dates: tnmedicalselection.net.
+              </p>
             </div>
-        </section>
-    );
-}
-
-// 3. Programs & Fees Section
-function ProgramsFeesSection() {
-    const programs = [
-        { name: "B.Sc Cardiac Technology", duration: "3+1 Years", fee: "₹1,70,000", seats: "7", href: "/cardiac-technology" },
-        { name: "Bachelor of Dialysis Therapy Technology (B.DTT)", duration: "3+1 Years", fee: "₹1,10,000", seats: "5", href: "/dialysis-technology" },
-        { name: "Bachelor of Medical Radiology and Imaging Technology (B.MRIT)", duration: "3+1 Years", fee: "₹1,30,000", seats: "5", href: "/radiology-imaging-technology" },
-        { name: "Bachelor of Anaesthesia and Operation Theatre Technology (B.AOTT)", duration: "3+1 Years", fee: "₹1,70,000", seats: "10", href: "/operation-theatre-anaesthesia" },
-        { name: "Bachelor of Respiratory Technology (B.RT)", duration: "3+1 Years", fee: "₹1,10,000", seats: "10", href: "/respiratory-therapy" },
-        { name: "Bachelor of Physician Associates (B.PA)", duration: "3+1 Years", fee: "₹1,30,000", seats: "10", href: "/physician-assistant" },
-        { name: "B.Sc Critical Care Technology", duration: "3+1 Years", fee: "₹1,10,000", seats: "10", href: "/critical-care-technology" },
-        { name: "Bachelor of Science in Health Information Management (B.Sc. HIM)", duration: "3+1 Years", fee: "₹60,000", seats: "15", href: "/medical-record-science" },
-        { name: "Bachelor of Emergency Medical Technologist (Paramedic)", duration: "3+1 Years", fee: "₹1,10,000", seats: "10", href: "/accident-emergency-care" },
-    ];
-
-    return (
-        <section id="programs" className="py-16 md:py-20 bg-white">
-            <div className="max-w-7xl mx-auto px-4">
-                <div className="text-center mb-12">
-                    <span className="text-[#0b6d41] font-bold tracking-widest uppercase text-xs mb-2 p-1 bg-[#0b6d41]/10 w-fit rounded inline-block">9 Specializations</span>
-                    <h2 className="text-3xl md:text-4xl font-black text-[#0b6d41] mt-2">Programs & Fee Structure</h2>
-                    <p className="text-gray-600 mt-3 max-w-2xl mx-auto text-sm sm:text-base">
-                        All programs are affiliated to The Tamil Nadu Dr. M.G.R. Medical University, Chennai
-                    </p>
-                </div>
-
-                {/* Desktop Table */}
-                <div className="hidden md:block overflow-x-auto">
-                    <table className="w-full border-collapse">
-                        <thead>
-                            <tr className="bg-[#0b6d41] text-white">
-                                <th className="text-left py-4 px-6 rounded-tl-xl font-bold text-sm">Program</th>
-                                <th className="text-center py-4 px-4 font-bold text-sm">Duration</th>
-                                <th className="text-center py-4 px-4 font-bold text-sm">Annual Fee (MQ)</th>
-                                <th className="text-center py-4 px-4 font-bold text-sm">Sanctioned Seats</th>
-                                <th className="text-center py-4 px-6 rounded-tr-xl font-bold text-sm">Action</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {programs.map((prog, i) => (
-                                <tr key={i} className={`border-b border-gray-100 ${i % 2 === 0 ? 'bg-white' : 'bg-gray-50/50'} hover:bg-[#0b6d41]/5 transition-colors`}>
-                                    <td className="py-4 px-6">
-                                        <Link href={prog.href} className="font-semibold text-gray-900 hover:text-[#0b6d41] transition-colors text-sm">
-                                            {prog.name}
-                                        </Link>
-                                    </td>
-                                    <td className="py-4 px-4 text-center text-sm text-gray-600">{prog.duration}</td>
-                                    <td className="py-4 px-4 text-center font-bold text-[#0b6d41] text-sm">{prog.fee}</td>
-                                    <td className="py-4 px-4 text-center text-sm text-gray-600">{prog.seats}</td>
-                                    <td className="py-4 px-6 text-center">
-                                        <div className="flex gap-2 justify-center">
-                                            <Link href={prog.href} className="text-xs font-bold text-[#0b6d41] hover:underline">
-                                                View Details
-                                            </Link>
-                                            <span className="text-gray-300">|</span>
-                                            <a
-                                                href={siteConfig.admissionFormUrl}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="text-xs font-bold text-[#0b6d41] hover:underline"
-                                            >
-                                                Apply
-                                            </a>
-                                        </div>
-                                    </td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </div>
-
-                {/* Mobile Cards */}
-                <div className="md:hidden space-y-3">
-                    {programs.map((prog, i) => (
-                        <div key={i} className="bg-white rounded-xl border-l-4 border-[#0b6d41] shadow-sm p-4">
-                            <Link href={prog.href} className="font-bold text-[#0b6d41] text-sm mb-2 block hover:underline">
-                                {prog.name}
-                            </Link>
-                            <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-600 mb-3">
-                                <span>{prog.duration}</span>
-                                <span className="font-bold text-[#0b6d41]">{prog.fee}/yr</span>
-                                <span>Seats: {prog.seats}</span>
-                            </div>
-                            <div className="flex gap-3">
-                                <Link href={prog.href} className="text-xs font-bold text-[#0b6d41] hover:underline">
-                                    View Details →
-                                </Link>
-                                <a
-                                    href={siteConfig.admissionFormUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="text-xs font-bold text-white bg-[#0b6d41] px-3 py-1 rounded-full hover:bg-[#085231] transition-colors"
-                                >
-                                    Apply Now
-                                </a>
-                            </div>
-                        </div>
-                    ))}
-                </div>
+            <div>
+              <h2 className={H2}>Scholarships &amp; Fee Support</h2>
+              <div className="mt-4 grid gap-3">
+                {SCHOLARSHIPS.map((s) => (
+                  <div key={s.title} className={CARD}>
+                    <h3 className={H3}>{s.title}</h3>
+                    <p className={`mt-1 ${BODY}`}>{s.desc}</p>
+                    <Ticks items={s.highlights} />
+                  </div>
+                ))}
+              </div>
             </div>
+          </div>
         </section>
-    );
-}
 
-// 4. Eligibility Section
-function EligibilitySection() {
-    return (
-        <section id="eligibility" className="py-16 md:py-20 bg-[#fbfbee]">
-            <div className="max-w-7xl mx-auto px-4">
-                <div className="text-center mb-12">
-                    <span className="text-[#0b6d41] font-bold tracking-widest uppercase text-xs mb-2 p-1 bg-[#0b6d41]/5 rounded shadow-sm inline-block">Who Can Apply</span>
-                    <h2 className="text-3xl md:text-4xl font-black text-[#0b6d41] mt-2">Eligibility Criteria</h2>
-                    <p className="text-gray-600 mt-3 text-sm sm:text-base">Requirements to apply for BSc Allied Health Sciences programs</p>
+        <section id="documents" className={`scroll-mt-20 bg-[#f1f8f4] ${BAND}`}>
+          <div className={WRAP}>
+            <h2 className={H2}>Required Documents</h2>
+            <p className={`mt-2 ${BODY}`}>Keep these documents ready before applying.</p>
+            <ul className="mt-4 grid gap-x-7 gap-y-3 md:grid-cols-2 lg:grid-cols-5 lg:gap-y-5">
+              {DOCUMENTS.map((d) => (
+                <li key={d.name} className="flex gap-2.5">
+                  <Check aria-hidden="true" className="mt-1 h-[18px] w-[18px] shrink-0 text-[#0b6d41]" />
+                  <div className={BODY}><strong className="block font-semibold text-[#032816]">{d.name}</strong>{d.desc}</div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className={BAND}>
+          <div className={WRAP}>
+            <h2 className={H2}>Why Choose JKKN?</h2>
+            <div className="mt-4 grid gap-3 md:grid-cols-2 lg:mt-5 lg:grid-cols-3 lg:gap-4">
+              {USPS.map((u) => (
+                <div key={u.title} className={CARD}>
+                  <h3 className={H3}>{u.title}</h3>
+                  <p className={`mt-1 ${BODY}`}>{u.desc}</p>
                 </div>
-
-                <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-                    <div className="bg-white p-8 rounded-[2rem] shadow-xl border-l-[6px] border-[#ffde59]">
-                        <h3 className="text-xl font-bold text-[#0b6d41] mb-6 flex items-center gap-3">
-                            <Sparkles className="w-6 h-6 text-[#ffde59]" /> Academic Requirements
-                        </h3>
-                        <ul className="space-y-4">
-                            {[
-                                "Passed +2 or equivalent from a recognized board",
-                                "Physics, Chemistry and Biology (or Botany and Zoology) as core subjects. Anaesthesia and Operation Theatre also accepts Mathematics; Health Information Management also accepts Commerce or Arts",
-                                "English as a compulsory subject in +2",
-                                "Minimum marks as per the TN allied prospectus 2026-27 (see below)"
-                            ].map((item, i) => (
-                                <li key={i} className="flex gap-3 text-gray-700">
-                                    <CheckCircle2 className="w-5 h-5 text-[#0b6d41] shrink-0 mt-0.5" />
-                                    <span className="text-sm">{item}</span>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-
-                    <div className="bg-white p-8 rounded-[2rem] shadow-xl border-l-[6px] border-[#0b6d41]">
-                        <h3 className="text-xl font-bold text-[#0b6d41] mb-6 flex items-center gap-3">
-                            <FileText className="w-6 h-6 text-[#0b6d41]" /> Additional Requirements
-                        </h3>
-                        <ul className="space-y-4">
-                            {[
-                                "Age: 17 years or above as on 31st December of the admission year",
-                                "NEET score is NOT mandatory — merit-based admission",
-                                "NRI and international candidates are eligible",
-                                "Medical fitness certificate from registered practitioner"
-                            ].map((item, i) => (
-                                <li key={i} className="flex gap-3 text-gray-700">
-                                    <CheckCircle2 className="w-5 h-5 text-[#0b6d41] shrink-0 mt-0.5" />
-                                    <span className="text-sm">{item}</span>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                </div>
-
-                {/* Category Cutoff Badges */}
-                <div className="flex flex-wrap justify-center gap-4 mt-10">
-                    {[
-                        { category: "8 courses, all categories", cutoff: "Pass", color: "bg-[#0b6d41]" },
-                        { category: "Health Information Management, OC", cutoff: "50%", color: "bg-[#085231]" },
-                        { category: "HIM, BC / MBC / SC / ST", cutoff: "40%", color: "bg-[#042d1a]" },
-                    ].map((item, i) => (
-                        <div key={i} className={`${item.color} text-white px-6 py-3 rounded-full font-bold text-sm flex items-center gap-2`}>
-                            <span>{item.category}</span>
-                            <span className="bg-white/20 px-3 py-0.5 rounded-full text-xs">{item.cutoff}</span>
-                        </div>
-                    ))}
-                </div>
+              ))}
             </div>
+            <h2 className="mt-8 text-lg font-bold text-[#032816] lg:text-xl">Campus Facilities</h2>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {FACILITIES.map((f) => (
+                <li key={f.href}>
+                  <Link href={f.href} className="inline-flex min-h-[44px] items-center rounded-full border border-[#9bc1ad] bg-white px-4 text-sm font-semibold text-[#0b6d41] hover:bg-[#f1f8f4]">{f.name}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
-    );
-}
 
-// 5. Admission Process Section
-function AdmissionProcessSection() {
-    const steps = [
-        { step: 1, title: "Check Eligibility", desc: "Verify your +2 marks and subject requirements", icon: <ClipboardList className="w-5 h-5" /> },
-        { step: 2, title: "Apply Online", desc: "Complete the application form at https://www.jkkn.ai/apply/jkkn-admission-2026", icon: <FileText className="w-5 h-5" /> },
-        { step: 3, title: "Upload Documents", desc: "Submit scanned copies of all required documents", icon: <Upload className="w-5 h-5" /> },
-        { step: 4, title: "Verification", desc: "Original documents verified by admission office", icon: <UserCheck className="w-5 h-5" /> },
-        { step: 5, title: "Counseling", desc: "Attend merit-based counseling and seat allotment", icon: <Users className="w-5 h-5" /> },
-        { step: 6, title: "Fee Payment", desc: "Pay admission fees and complete enrollment", icon: <CreditCard className="w-5 h-5" /> },
-    ];
-
-    return (
-        <section id="process" className="py-16 md:py-20 bg-white">
-            <div className="max-w-7xl mx-auto px-4">
-                <div className="text-center mb-12">
-                    <span className="text-[#0b6d41] font-bold tracking-widest uppercase text-xs mb-2 p-1 bg-[#0b6d41]/10 w-fit rounded inline-block">Step by Step</span>
-                    <h2 className="text-3xl md:text-4xl font-black text-[#0b6d41] mt-2">Admission Process</h2>
-                    <p className="text-gray-600 mt-3 text-sm sm:text-base">Simple 6-step process to join JKKN Allied Health Sciences</p>
-                </div>
-
-                {/* Desktop: Horizontal Stepper */}
-                <div className="hidden md:block">
-                    <div className="relative max-w-6xl mx-auto">
-                        {/* Connecting Line */}
-                        <div className="absolute top-10 left-[8%] right-[8%] h-0.5 border-t-2 border-dashed border-[#0b6d41]/30"></div>
-
-                        <div className="grid grid-cols-6 gap-4">
-                            {steps.map((item, i) => (
-                                <motion.div
-                                    key={i}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ delay: i * 0.1 }}
-                                    className="flex flex-col items-center text-center relative z-10"
-                                >
-                                    <div className="w-20 h-20 rounded-full bg-[#0b6d41] text-white flex items-center justify-center shadow-lg ring-4 ring-white mb-4">
-                                        {item.icon}
-                                    </div>
-                                    <h4 className="font-bold text-[#0b6d41] text-sm mb-1">{item.title}</h4>
-                                    <p className="text-xs text-gray-600 leading-relaxed">{item.desc}</p>
-                                </motion.div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-
-                {/* Mobile: Vertical Timeline */}
-                <div className="md:hidden max-w-md mx-auto">
-                    <div className="relative">
-                        {/* Vertical Line */}
-                        <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-[#0b6d41]/20"></div>
-
-                        <div className="space-y-6">
-                            {steps.map((item, i) => (
-                                <motion.div
-                                    key={i}
-                                    initial={{ opacity: 0, x: -20 }}
-                                    whileInView={{ opacity: 1, x: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ delay: i * 0.08 }}
-                                    className="flex gap-4 relative"
-                                >
-                                    <div className="w-12 h-12 rounded-full bg-[#0b6d41] text-white flex items-center justify-center shadow-md shrink-0 z-10 text-sm font-bold">
-                                        {item.step}
-                                    </div>
-                                    <div className="pt-2">
-                                        <h4 className="font-bold text-[#0b6d41] text-sm">{item.title}</h4>
-                                        <p className="text-xs text-gray-600 mt-1">{item.desc}</p>
-                                    </div>
-                                </motion.div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
+        <section id="faq" className={`scroll-mt-20 bg-[#f1f8f4] ${BAND}`}>
+          <div className={`${WRAP} lg:grid lg:grid-cols-[340px_1fr] lg:gap-16`}>
+            <h2 className={H2}>Frequently Asked Questions</h2>
+            <div className="mt-2 lg:mt-0">
+              {ADMISSION_FAQS.map((f) => (
+                <details key={f.q} className="group border-b border-[#d9e7df]">
+                  <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 py-2 [&::-webkit-details-marker]:hidden">
+                    <h3 className="text-[15.5px] font-semibold leading-snug text-[#032816] lg:text-base">{f.q}</h3>
+                    <ChevronDown aria-hidden="true" className="h-5 w-5 shrink-0 text-[#0b6d41] transition-transform group-open:rotate-180" />
+                  </summary>
+                  <div className={`faq-answer break-words pb-4 ${BODY}`}>{f.a}</div>
+                </details>
+              ))}
             </div>
+          </div>
         </section>
-    );
-}
 
-// 6. Documents Section
-function DocumentsSection() {
-    const documents = [
-        { name: "10th Marksheet", desc: "Original + 2 photocopies", icon: <BookOpen className="w-5 h-5" /> },
-        { name: "12th Marksheet", desc: "Original + 2 photocopies", icon: <BookOpen className="w-5 h-5" /> },
-        { name: "Transfer Certificate", desc: "From last attended institution", icon: <FileText className="w-5 h-5" /> },
-        { name: "Community Certificate", desc: "For category-based reservation", icon: <IdCard className="w-5 h-5" /> },
-        { name: "Income Certificate", desc: "For scholarship eligibility", icon: <FileText className="w-5 h-5" /> },
-        { name: "Passport Photos", desc: "6 recent passport-size photos", icon: <Camera className="w-5 h-5" /> },
-        { name: "Aadhaar Card", desc: "Original + photocopy", icon: <IdCard className="w-5 h-5" /> },
-        { name: "Medical Fitness Certificate", desc: "From a registered practitioner", icon: <Heart className="w-5 h-5" /> },
-        { name: "Conduct Certificate", desc: "From last attended institution", icon: <Shield className="w-5 h-5" /> },
-        { name: "Migration Certificate", desc: "If from other state/university", icon: <FileText className="w-5 h-5" /> },
-    ];
-
-    return (
-        <section id="documents" className="py-16 md:py-20 bg-[#fbfbee]">
-            <div className="max-w-7xl mx-auto px-4">
-                <div className="text-center mb-12">
-                    <span className="text-[#0b6d41] font-bold tracking-widest uppercase text-xs mb-2 p-1 bg-[#0b6d41]/5 rounded shadow-sm inline-block">Checklist</span>
-                    <h2 className="text-3xl md:text-4xl font-black text-[#0b6d41] mt-2">Required Documents</h2>
-                    <p className="text-gray-600 mt-3 text-sm sm:text-base">Keep these documents ready before applying</p>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
-                    {documents.map((doc, i) => (
-                        <motion.div
-                            key={i}
-                            initial={{ opacity: 0, y: 10 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: i * 0.05 }}
-                            className="bg-white rounded-xl p-4 flex items-start gap-3 shadow-sm border border-gray-100 hover:shadow-md hover:border-[#0b6d41]/20 transition-all"
-                        >
-                            <div className="w-10 h-10 bg-[#0b6d41]/10 rounded-lg flex items-center justify-center text-[#0b6d41] shrink-0">
-                                {doc.icon}
-                            </div>
-                            <div>
-                                <h4 className="font-bold text-gray-900 text-sm">{doc.name}</h4>
-                                <p className="text-xs text-gray-500 mt-0.5">{doc.desc}</p>
-                            </div>
-                        </motion.div>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
-}
-
-// 7. Important Dates Section
-function ImportantDatesSection() {
-    // 2026-12-23: was four "To Be Announced" rows (one an "Early Bird Deadline" the college never set) and "Classes
-    // Commence August 2026". The dates are the Tamil Nadu Selection Committee's own: window from the 2026-27
-    // prospectus and its extension notice, allotment dates from the notice titles on tnmedicalselection.net.
-    const dates = [
-        { event: "2027-28 government-quota counselling", date: "Not announced yet (checked 23 Dec 2026)" },
-        { event: "2026-27 online application", date: "21 June to 12 July 2026" },
-        { event: "2026-27 seat allotment lists", date: "3 and 21 September, 27 and 29 October 2026; stray list 11 November" },
-        { event: "Classes for 2027-28", date: "As per your allotment order or JKKN admission letter" },
-        { event: "Management-quota admission at JKKN", date: "Enquiries open for 2027-28" },
-    ];
-
-    return (
-        <section className="py-16 md:py-20 bg-white">
-            <div className="max-w-4xl mx-auto px-4">
-                <div className="text-center mb-12">
-                    <span className="text-[#0b6d41] font-bold tracking-widest uppercase text-xs mb-2 p-1 bg-[#0b6d41]/10 w-fit rounded inline-block">Admission 2027-28</span>
-                    <h2 className="text-3xl md:text-4xl font-black text-[#0b6d41] mt-2">Important Dates</h2>
-                </div>
-
-                {/* Warning Banner */}
-                <div className="bg-[#ffde59]/20 border border-[#ffde59] rounded-xl p-4 mb-8 flex items-start gap-3">
-                    <AlertTriangle className="w-5 h-5 text-[#b8860b] shrink-0 mt-0.5" />
-                    <div>
-                        <p className="text-sm font-bold text-[#b8860b]">Dates subject to change</p>
-                        <p className="text-xs text-[#b8860b]/80 mt-1">
-                            Contact the admission office at <a href={`tel:${siteConfig.phone}`} className="underline font-bold">{siteConfig.phone}</a> for the latest schedule. Official dates: tnmedicalselection.net.
-                        </p>
-                    </div>
-                </div>
-
-                <div className="space-y-4">
-                    {dates.map((item, i) => (
-                        <div key={i} className="bg-[#fbfbee] rounded-xl p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4 border border-gray-100">
-                            <div className="flex items-center gap-4">
-                                <div className="w-10 h-10 shrink-0 bg-[#0b6d41] rounded-full flex items-center justify-center text-white font-bold text-sm">
-                                    {i + 1}
-                                </div>
-                                <span className="font-semibold text-gray-900 text-sm">{item.event}</span>
-                            </div>
-                            <span className="text-sm font-bold text-[#0b6d41] sm:text-right">
-                                {item.date}
-                            </span>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
-}
-
-// 8. Scholarships Section
-function ScholarshipsSection() {
-    const scholarships = [
-        {
-            title: "Trust Scholarship (Merit Based)",
-            desc: "Available for BC/MBC/DNC/BCM category AHS Learners based on academic merit. Applicable across all Allied Health Sciences branches.",
-            highlights: ["₹5,000 – ₹10,000 per year", "Merit Quota & General Quota", "All AHS branches eligible"],
-            color: "border-[#0b6d41]",
-            icon: <Building2 className="w-6 h-6" />
-        },
-        {
-            title: "Tamil Pudhalvan Scheme",
-            desc: "Government of Tamil Nadu scheme for boys of all communities who studied in Tamil Medium Government or Government-Aided Schools from Class 6 to 12.",
-            highlights: ["₹1,000 per month", "For boys", "Tamil Medium Govt / Govt Aided School (Class 6–12)"],
-            color: "border-[#ffde59]",
-            icon: <Award className="w-6 h-6" />
-        },
-        {
-            title: "Financial Support",
-            desc: "Flexible payment options and education loan assistance to ensure no deserving Learner is denied quality healthcare education.",
-            highlights: ["Installment payment facility", "Education loan assistance", "Contact admissions for details"],
-            color: "border-[#085231]",
-            icon: <Heart className="w-6 h-6" />
-        },
-    ];
-
-    return (
-        <section className="py-16 md:py-20 bg-[#fbfbee]">
-            <div className="max-w-7xl mx-auto px-4">
-                <div className="text-center mb-12">
-                    <span className="text-[#0b6d41] font-bold tracking-widest uppercase text-xs mb-2 p-1 bg-[#0b6d41]/5 rounded shadow-sm inline-block">Financial Aid</span>
-                    <h2 className="text-3xl md:text-4xl font-black text-[#0b6d41] mt-2">Scholarships & Fee Support</h2>
-                    <p className="text-gray-600 mt-3 text-sm sm:text-base">Making quality healthcare education accessible to all</p>
-                </div>
-
-                <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-                    {scholarships.map((item, i) => (
-                        <motion.div
-                            key={i}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: i * 0.1 }}
-                            className={`bg-white p-6 rounded-2xl shadow-md border-t-4 ${item.color} hover:shadow-xl transition-all`}
-                        >
-                            <div className="w-12 h-12 bg-[#0b6d41]/10 rounded-xl flex items-center justify-center text-[#0b6d41] mb-4">
-                                {item.icon}
-                            </div>
-                            <h3 className="text-lg font-bold text-[#0b6d41] mb-3">{item.title}</h3>
-                            <p className="text-sm text-gray-600 mb-4 leading-relaxed">{item.desc}</p>
-                            <ul className="space-y-2">
-                                {item.highlights.map((h, j) => (
-                                    <li key={j} className="flex items-center gap-2 text-xs text-gray-700">
-                                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0b6d41] shrink-0" />
-                                        {h}
-                                    </li>
-                                ))}
-                            </ul>
-                        </motion.div>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
-}
-
-// 9. Why Choose Section
-function WhyChooseSection() {
-    const usps = [
-        { title: "70+ Year Legacy", desc: "Part of JKKN Educational Institutions with over 70 years of excellence in education across 10 institutions.", icon: <Award className="w-6 h-6" /> },
-        { title: "Partner Hospital Training", desc: "Clinical postings at partner hospitals during the course and the one-year internship. The admission office can give the current list in writing.", icon: <Hospital className="w-6 h-6" /> },
-        { title: "Placement Support", desc: "Dedicated placement cell running recruitment drives with partner hospitals and guiding graduates who want to work abroad.", icon: <TrendingUp className="w-6 h-6" /> },
-        { title: "Global Opportunities", desc: "The placement cell guides graduates who want to work abroad. The college publishes no audited international placement figures.", icon: <Globe className="w-6 h-6" /> },
-        { title: "University Affiliated", desc: <>{"Affiliated to The Tamil Nadu Dr. M.G.R. Medical University, Chennai. The university lists these courses under J.K.K. Nattraja Dental College & Hospital (code 825), an institution NAAC accredited with an A grade. AISHE code C-49058. "}<Link href="/approvals" className="text-[#0b6d41] font-semibold hover:underline">Approvals and official data</Link></>, icon: <Sparkles className="w-6 h-6" /> },
-        { title: "Clinical Exposure", desc: "2000+ hours of hands-on clinical training across partnered hospitals with expert supervision.", icon: <Stethoscope className="w-6 h-6" /> },
-    ];
-
-    return (
-        <section className="py-16 md:py-20 bg-white">
-            <div className="max-w-7xl mx-auto px-4">
-                <div className="text-center mb-12">
-                    <span className="text-[#0b6d41] font-bold tracking-widest uppercase text-xs mb-2 p-1 bg-[#0b6d41]/10 w-fit rounded inline-block">The JKKN Advantage</span>
-                    <h2 className="text-3xl md:text-4xl font-black text-[#0b6d41] mt-2">Why Choose JKKN?</h2>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-                    {usps.map((item, i) => (
-                        <motion.div
-                            key={i}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: i * 0.08 }}
-                            className="bg-[#fbfbee] rounded-2xl p-6 border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all"
-                        >
-                            <div className="w-12 h-12 bg-[#0b6d41] rounded-xl flex items-center justify-center text-white mb-4">
-                                {item.icon}
-                            </div>
-                            <h3 className="text-lg font-bold text-[#0b6d41] mb-2">{item.title}</h3>
-                            <p className="text-sm text-gray-600 leading-relaxed">{item.desc}</p>
-                        </motion.div>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
-}
-
-// 10. FAQ Section
-function FAQSection() {
-    const [openIndex, setOpenIndex] = useState<number | null>(0);
-
-        const faqs = ADMISSION_FAQS;
-    return (
-        <section className="py-16 md:py-20 bg-[#fbfbee]">
-            <div className="max-w-3xl mx-auto px-4">
-                <div className="text-center mb-12">
-                    <span className="text-[#0b6d41] font-bold tracking-widest uppercase text-xs mb-2 p-1 bg-[#0b6d41]/5 rounded shadow-sm inline-block">Admission Queries</span>
-                    <h2 className="text-3xl md:text-4xl font-black text-[#0b6d41] mt-2">Frequently Asked Questions</h2>
-                </div>
-
-                <div className="space-y-3">
-                    {faqs.map((faq, i) => (
-                        <div key={i} className="border border-gray-200 rounded-2xl overflow-hidden bg-white">
-                            <h3 className="m-0 text-base">
-                                <button
-                                    onClick={() => setOpenIndex(openIndex === i ? null : i)}
-                                    aria-expanded={openIndex === i}
-                                    className="w-full flex justify-between items-center p-5 text-left hover:bg-gray-50 transition-colors"
-                                >
-                                    <span className="font-bold text-[#0b6d41] text-sm pr-4">{faq.q}</span>
-                                    {openIndex === i ? <Minus className="w-5 h-5 text-[#ffde59] shrink-0" /> : <Plus className="w-5 h-5 text-gray-400 shrink-0" />}
-                                </button>
-                            </h3>
-                            <div className={`faq-answer p-5 pt-0 text-gray-600 text-sm leading-relaxed ${openIndex === i ? "" : "hidden"}`}>
-                                            {faq.a}
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
-}
-
-// 11. CTA Section
-function CTASection() {
-    return (
-        <section className="bg-gradient-to-br from-[#0b6d41] via-[#085231] to-[#042d1a] py-16 text-white">
-            <div className="max-w-5xl mx-auto px-4 text-center">
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-black mb-4">
-                    Ready to Begin Your Healthcare Career?
-                </h2>
-                <p className="text-white/80 mb-8 max-w-2xl mx-auto text-sm sm:text-base">
-                    Join 9 UG Allied Health Sciences programs at JKKN College. Enquiries are open for the 2027-28 batch.
-                </p>
-
-                <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-                    <a
-                        href={siteConfig.admissionFormUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-8 py-4 bg-white text-[#0b6d41] rounded-full font-bold shadow-lg hover:bg-[#ffde59] hover:text-[#042d1a] transition-all inline-flex items-center justify-center gap-2 text-sm sm:text-base"
-                    >
-                        Apply Now <ArrowRight className="w-4 h-4" />
-                    </a>
-                    <a
-                        href={`tel:${siteConfig.phone}`}
-                        className="px-8 py-4 border-2 border-white/40 rounded-full font-bold hover:bg-white/10 transition-all inline-flex items-center justify-center gap-2 text-sm sm:text-base"
-                    >
-                        <Phone className="w-4 h-4" /> {siteConfig.phone}
-                    </a>
-                    <a
-                        href={`mailto:${siteConfig.email}`}
-                        className="px-8 py-4 border-2 border-white/40 rounded-full font-bold hover:bg-white/10 transition-all inline-flex items-center justify-center gap-2 text-sm sm:text-base"
-                    >
-                        <Mail className="w-4 h-4" /> Email Us
-                    </a>
-                </div>
-
-                <div className="flex items-center justify-center gap-2 text-white/60 text-xs sm:text-sm">
-                    <MapPin className="w-4 h-4 shrink-0" />
+        <section className={BAND}>
+          <div className={WRAP}>
+            <div className="grid gap-6 rounded-[20px] bg-[#0b6d41] px-5 py-7 text-white md:px-8 lg:grid-cols-[1fr_auto] lg:items-center lg:px-11 lg:py-10">
+              <div>
+                <h2 className="text-balance text-[25px] font-bold leading-[1.25] text-white lg:text-[34px]">Ready to Begin Your Healthcare Career?</h2>
+                <p className="mt-2 text-[15.5px] leading-relaxed lg:text-base">Join 9 UG Allied Health Sciences programs at JKKN College. Enquiries are open for the 2027-28 batch.</p>
+                <ul className="mt-2 text-[15.5px] lg:text-base">
+                  <li className="flex items-center gap-2.5">
+                    <Phone aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-[#ffde59]" />
+                    <a href={`tel:${siteConfig.phone}`} className="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-2">{siteConfig.phone}</a>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Mail aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-[#ffde59]" />
+                    <a href={`mailto:${siteConfig.email}`} className="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-2">{siteConfig.email}</a>
+                  </li>
+                  <li className="flex gap-2.5 pt-2">
+                    <MapPin aria-hidden="true" className="mt-1 h-[18px] w-[18px] shrink-0 text-[#ffde59]" />
                     <span>JKKN College of Allied Health Sciences, NH-544, Komarapalayam, Namakkal, Tamil Nadu 638183</span>
-                </div>
+                  </li>
+                </ul>
+              </div>
+              <div className="grid gap-3 lg:w-[320px]">
+                <EnquiryButton
+                  sourcePage="admissions"
+                  fallbackHref={siteConfig.admissionFormUrl}
+                  fallbackLabel="Apply Now"
+                  className="flex min-h-[52px] items-center justify-center rounded-xl bg-[#ffde59] px-5 text-center font-bold text-[#032816] hover:bg-[#e6c64d]"
+                >
+                  Get Fee &amp; Admission Details
+                </EnquiryButton>
+                <a href={siteConfig.admissionFormUrl} target="_blank" rel="noopener noreferrer" className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white px-5 text-center font-semibold hover:bg-white/10">
+                  Apply Now <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                </a>
+              </div>
             </div>
+          </div>
         </section>
-    );
-}
-
-// 12. Cross Links Section
-function CrossLinksSection() {
-    const programs = [
-        { name: "Cardiac Technology", href: "/cardiac-technology" },
-        { name: "Dialysis Therapy Technology", href: "/dialysis-technology" },
-        { name: "Medical Radiology and Imaging", href: "/radiology-imaging-technology" },
-        { name: "Anaesthesia & OT", href: "/operation-theatre-anaesthesia" },
-        { name: "Respiratory Technology", href: "/respiratory-therapy" },
-        { name: "Physician Associate", href: "/physician-assistant" },
-        { name: "Critical Care", href: "/critical-care-technology" },
-        { name: "Health Information Management", href: "/medical-record-science" },
-        { name: "Emergency Medical Technologist", href: "/accident-emergency-care" },
-    ];
-
-    const facilities = [
-        { name: "Learning Lab", href: "/lab" },
-        { name: "Learning Commons", href: "/library" },
-        { name: "Learning Studio", href: "/classroom" },
-        { name: "Hostel", href: "/hostel" },
-        { name: "Transport", href: "/transport" },
-        { name: "Food Court", href: "/food-court" },
-        { name: "Wi-Fi Campus", href: "/wifi" },
-        { name: "Ambulance Service", href: "/ambulance-service" },
-        { name: "Bank & Post Office", href: "/bank-post-office" },
-        { name: "Contact Us", href: "/contact" },
-    ];
-
-    return (
-        <section className="py-12 px-4 bg-gray-50">
-            <div className="max-w-6xl mx-auto space-y-10">
-                {/* Programs */}
-                <div>
-                    <h2 className="text-xl sm:text-2xl font-bold text-[#0b6d41] mb-4">Explore Our Programs</h2>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-                        {programs.map((p) => (
-                            <Link
-                                key={p.href}
-                                href={p.href}
-                                className="bg-white rounded-xl p-4 text-center shadow-sm border border-gray-100 hover:shadow-md hover:border-[#0b6d41]/30 transition-all"
-                            >
-                                <p className="text-sm font-semibold text-gray-800">{p.name}</p>
-                            </Link>
-                        ))}
-                    </div>
-                </div>
-
-                {/* Facilities */}
-                <div>
-                    <h2 className="text-xl sm:text-2xl font-bold text-[#0b6d41] mb-4">Campus Facilities</h2>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-                        {facilities.map((f) => (
-                            <Link
-                                key={f.href}
-                                href={f.href}
-                                className="text-center py-3 px-2 rounded-xl bg-[#f0f7f2] hover:bg-[#d4eadc] transition-colors text-sm font-medium text-[#0b6d41]"
-                            >
-                                {f.name}
-                            </Link>
-                        ))}
-                    </div>
-                </div>
-            </div>
-        </section>
-    );
+      </main>
+      <Footer />
+    </div>
+  );
 }
